@@ -495,14 +495,27 @@ def texture(img, amount=0.2, mask=None):
     return local_contrast(img, amount, 0.004, mask)
 
 
-def dehaze(img, amount=0.3):
-    """Haze lifts the darkest values and lowers contrast. Pull it back down where the scene is hazy."""
+def dehaze(img, amount=0.3, mask=None):
+    """Haze lifts the darkest values and lowers contrast. Pull it back down where the scene is hazy.
+
+    Negative amount ADDS haze: the area drifts towards the colour of the brightest light and
+    glows softly, like Lightroom's negative Dehaze. Used through a sky or light source mask
+    with a little +exposure, it makes the sun and sky feel luminous (see Learned from video).
+    """
+    if amount < 0:
+        a = min(-amount, 1.0)
+        L = luminance(img)
+        air = img[L >= np.percentile(L, 99.5)].reshape(-1, 3).mean(axis=0)
+        glow = cv2.GaussianBlur(img, (0, 0), max(img.shape[:2]) / 150)
+        out = img * (1 - 0.55 * a) + air * 0.4 * a + glow * 0.15 * a
+        out = np.clip(out, 0, 1).astype(np.float32)
+        return blend(img, out, mask) if mask is not None else out
     dark = cv2.erode(img.min(axis=2), np.ones((15, 15), np.uint8))
     air = np.percentile(dark, 99.5)
     t = np.clip(1 - amount * dark / max(air, 1e-3), 0.25, 1)
     t = guided_filter(img, t, radius=20, eps=1e-3)[..., None]
-    out = (img - air * amount * (1 - t)) / t
-    return np.clip(out, 0, 1).astype(np.float32)
+    out = np.clip((img - air * amount * (1 - t)) / t, 0, 1).astype(np.float32)
+    return blend(img, out, mask) if mask is not None else out
 
 
 # ----------------------------------------------------------------- colour
@@ -693,6 +706,8 @@ def selftest():
     checks.append(("white balance warms", float(white_balance(img, 0.5)[..., 0].mean()) > float(img[..., 0].mean())))
     sub = subject(np.where((np.abs(x - 200) < 60) & (np.abs(y - 150) < 60), 0.9, 0.1)[..., None].repeat(3, 2).astype(np.float32), (0.25, 0.2, 0.75, 0.8))
     checks.append(("grabcut finds subject", float(sub[150, 200]) > 0.5 and float(sub[10, 10]) < 0.5))
+    hazy = dehaze(img, -0.5)
+    checks.append(("negative dehaze softens contrast", float(hazy.std()) < float(img.std())))
     band = light_band((100, 200), (0.5, 0.5), 0, width=0.2, softness=0.05)
     checks.append(("light band is a stripe", float(band[50, 100]) == 1.0 and float(band[0, 100]) == 0.0))
     stats = analyze(img)

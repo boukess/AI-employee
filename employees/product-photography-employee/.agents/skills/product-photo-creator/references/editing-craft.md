@@ -155,7 +155,7 @@ Run `show_mask(img, m, path)` and look at the red overlay before applying anythi
 
 - **Clarity** (`clarity`, large radius) adds punch to midtone shapes. Good on architecture, landscapes, gritty sports, men's portraits in hard light. Bad on women's and children's skin, soft light and anything dreamy. Under 0.3; mask it off skin.
 - **Texture** (`texture`, small radius) brings out fine detail: fabric, hair, product surfaces. Negative texture softens skin more gently than any blur.
-- **Dehaze** (`dehaze`) is for real haze and flat distant landscapes. It darkens and saturates hard; 0.1 to 0.3, and never on a whole portrait.
+- **Dehaze** (`dehaze`) is for real haze and flat distant landscapes. It darkens and saturates hard; 0.1 to 0.3, and never on a whole portrait. **Negative dehaze** adds haze and glow: use it masked to a light source (sun, bright sky, a window) at -0.3 to -0.5, never globally and never on skin.
 - **Noise.** Denoise before any sharpening. Chroma noise (colour speckles) always goes; luminance noise can stay a little, because grain looks like film and smeared detail looks like plastic.
 - **Sharpening has three stages.** Capture sharpening (light, fixes the softness every sensor has), creative sharpening (masked to the eyes or the product label), and output sharpening at final size (`save` does it for the medium). Keep `threshold` above zero so sky and skin are skipped.
 
@@ -222,6 +222,23 @@ e = dodge_burn(e, intersect(person, invert(band)), -0.5)
 ```
 
 When it works: overhead or steep high angle shots where flat ground fills the frame, in overcast light, so a sun direction is believable. When it does not: tested on an eye level field shot with a backlit sky, the shaft did not read as light and only darkened the ground. Never let the shaft cross the sky. Without the reel's global settings, the shade needs about -1.0 to -1.2 stops to show; -0.6 alone lowers on-screen brightness by only about a sixth. A ground mask made with a long soft gradient halves the effect in the middle distance; give it a firm edge at the horizon.
+
+### Guide the eye: sink the edges, make the light glow, sharpen the subject (two masking reels, 2026-12-01)
+
+Two reels from one creator, drawn as labelled masks with no slider values. A park scene: foreground -Exposure -Shadows, tree canopy corner -Exposure -Highlights, bright sky +Exposure -Dehaze, an oval on the person +Exposure +Clarity +Texture. A beach sunset: basic adjustments, foreground sand -Exposure -Highlights, sky above a firm horizon line +Exposure -Dehaze, brushed waterline +Clarity +Texture. Every mask either pushes the eye out of a corner or pulls it to the subject.
+
+```python
+glow = feather(intersect(sky(img), lights(img, 6)), 25)        # only the brightest sky, near the light
+fore = subtract(linear_gradient(img.shape, (0.5, 1.0), (0.5, 0.55)), person)
+e = dodge_burn(img, fore, -0.8)                               # sink the foreground
+e = dodge_burn(e, glow, 0.2)                                  # brighten the light source
+e = dehaze(e, -0.4, mask=glow)                                # and let it glow
+e = dodge_burn(e, feather(person, 3), 0.2)
+e = clarity(e, 0.25, mask=person)
+e = texture(e, 0.25, mask=person)
+```
+
+**Negative dehaze** (`dehaze` with a negative amount) is new from these reels: it drifts an area towards the colour of the brightest light, lowers its contrast and adds a soft glow. Keep it inside a light source mask. On a member photo with a plain pale sky, hazing the whole sky flattened its warm gradient; limiting it to the brightest part kept the gradient and glowed only at the horizon. With no sun in frame the effect should stay subtle. Never put negative dehaze on the subject or on skin.
 
 ### Studying short reels
 
