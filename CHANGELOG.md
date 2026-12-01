@@ -2,6 +2,12 @@
 
 The repo version tracks the kits. Each employee carries its own `CHANGELOG.md` with the detail, and this file links them.
 
+## Kits outside the installer list, 2026-12-01
+
+Not a package release. `package.json` stays at 1.9.0. This kit is not in the `npx ai-employees list` eight, so this note does not need `npm publish`.
+
+- [Product Photography Employee 1.2.0](employees/product-photography-employee/CHANGELOG.md) learns photo finishing: tone curves, masking, colour, retouching and resizing, with a Python toolkit and a way to study tutorial videos.
+
 ## Kits outside the installer list, 2026-11-07
 
 Not a package release. `package.json` stays at 1.9.0. `npx ai-employees list` still prints the eight. These two kits are not in that list, so this note does not need `npm publish`.

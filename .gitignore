@@ -67,3 +67,12 @@ employees/*/.upgrade/
 employees/**/*.new
 *.tgz
 .github/workflows/
+
+# Product Photography Employee: tutorial videos studied locally, and their extracted stills. Notes stay tracked.
+employees/*/studio-work/training/**/*.mp4
+employees/*/studio-work/training/**/*.mov
+employees/*/studio-work/training/**/*.mkv
+employees/*/studio-work/training/**/*.webm
+employees/*/studio-work/training/*/frames/
+employees/*/studio-work/training/*/sheet-*.jpg
+__pycache__/

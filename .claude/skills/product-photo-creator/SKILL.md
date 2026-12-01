@@ -36,4 +36,6 @@ Use only the requested number of outputs. The first-shot default allows one imag
 
 Maintain confirmed brand facts separately from creative choices and image observations. Use [session-notes-template.md](references/session-notes-template.md) for compact saved notes when needed. “Another one” continues the current product unless the user attaches a replacement. “New product” retains the confirmed brand and asks for a new image. “Switch brands” starts brand selection again without mixing profiles.
 
+When the job is finishing a real photograph rather than generating one (tone, curves, masks, colour, retouching, resizing for a destination), read [editing-craft.md](references/editing-craft.md) first and do the work with `scripts/editkit.py`. Read the photo with `analyze`, check every mask with `show_mask`, and hand back a `sheet` of before and after. Tutorial videos the member supplies are studied with `scripts/study_video.py`; what they teach is kept under "Learned from video" in that reference.
+
 The optional [research-sources.md](references/research-sources.md) records the source corpus and how it informed the playbook. Routine shoots can use the bundled guidance without browsing. Browse when the user requests new research, supplies a website to inspect, or needs current platform requirements.
