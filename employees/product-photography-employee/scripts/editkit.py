@@ -311,6 +311,22 @@ def radial(shape, center, radius, feather=0.5, aspect=1.0):
     return (1 - np.clip((d - inner) / max(feather, 1e-4), 0, 1)).astype(np.float32)
 
 
+def light_band(shape, center, angle_deg, width=0.3, softness=0.15):
+    """A soft diagonal stripe: 1 inside, 0 outside. Sculpts a beam of light across flat ground.
+
+    center is (x, y) fractions, angle_deg is the direction the beam runs (0 is horizontal,
+    45 runs top-left to bottom-right), width and softness are fractions of the long edge.
+    Learned from a reel that built a sun shaft on an overcast street shot with two gradients.
+    """
+    h, w = shape[:2]
+    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
+    a = math.radians(angle_deg)
+    nx, ny = -math.sin(a), math.cos(a)  # normal to the beam
+    d = np.abs((x - center[0] * w) * nx + (y - center[1] * h) * ny) / max(h, w)
+    half, soft = width / 2, max(softness, 1e-4)
+    return np.clip(1 - (d - half) / soft, 0, 1).astype(np.float32)
+
+
 def feather(m, px):
     return cv2.GaussianBlur(m, (0, 0), px) if px > 0 else m
 
@@ -677,6 +693,8 @@ def selftest():
     checks.append(("white balance warms", float(white_balance(img, 0.5)[..., 0].mean()) > float(img[..., 0].mean())))
     sub = subject(np.where((np.abs(x - 200) < 60) & (np.abs(y - 150) < 60), 0.9, 0.1)[..., None].repeat(3, 2).astype(np.float32), (0.25, 0.2, 0.75, 0.8))
     checks.append(("grabcut finds subject", float(sub[150, 200]) > 0.5 and float(sub[10, 10]) < 0.5))
+    band = light_band((100, 200), (0.5, 0.5), 0, width=0.2, softness=0.05)
+    checks.append(("light band is a stripe", float(band[50, 100]) == 1.0 and float(band[0, 100]) == 0.0))
     stats = analyze(img)
     checks.append(("analyze returns advice", bool(stats["advice"])))
     tmp = Path(__file__).with_name(".editkit-selftest.jpg")

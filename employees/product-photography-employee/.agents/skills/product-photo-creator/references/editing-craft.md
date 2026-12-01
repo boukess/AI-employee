@@ -194,4 +194,35 @@ These are starting points. Read the photo first and back off anything it does no
 
 Techniques distilled from tutorials the member supplied, studied with `scripts/study_video.py`. Each entry names the video, the technique, the settings and where it lands in `editkit`. Full notes per video live in `studio-work/training/<video>/NOTES.md`.
 
-*Nothing studied yet.*
+### Cool the blacks with the red channel (tone curve reel, 2026-12-01)
+
+A portrait photographer's five move grade using only the Tone Curve: pin the RGB midtone at (0.5, 0.5) so skin holds, pull an RGB shadow point down a touch, then on the Red channel pin the midtone again and pull red out of the shadows. Warm blacks read as "edited", cool blacks read as "graded", which is much of why editorial portraits feel cinematic.
+
+```python
+e = curve(img, [(0, 0), (0.25, 0.225), (0.5, 0.5), (1, 1)], r=[(0, 0), (0.25, 0.215), (0.5, 0.5), (1, 1)])
+```
+
+The reel's curve sat nearer (0.28, 0.22). On an already dark alley portrait that was too heavy and turned the shadows teal green; the gentler points above cooled the blacks and left the white jacket clean. Scale the move to the photo: the darker it is, the smaller the pull. Use on moody interiors and street portraits; skip on high key and product work.
+
+### Sculpt a shaft of sunlight with masks (flat to cinematic reel, 2026-12-01)
+
+A Lightroom creator turned a flat, overcast, top-down shot of a runner on asphalt into one lit by a diagonal shaft of sun. Mask 1 (two linear gradients, the sides of the band): exposure -0.6, contrast +15, temperature +25. Mask 2 (the model): exposure -0.3, contrast +20, highlights -20, temperature +6. Mask 3 (background): exposure +0.3, contrast +10, highlights -5, shadows -20, whites -19, blacks -5, temperature -8. Then a brushed rim light on the edges facing the light. Its global settings were not shown.
+
+```python
+ground = intersect(invert(sky(img)), linear_gradient(img.shape, (0.5, horizon + 0.05), (0.5, horizon)))
+band = light_band(img.shape, center, angle_deg, width=0.16, softness=0.08)
+person = subject(img, box)
+shade = intersect(intersect(invert(band), invert(person)), ground)
+sun = intersect(intersect(band, invert(person)), ground)
+e = dodge_burn(img, shade, -1.2)
+e = blend(e, white_balance(e, -0.12), shade)
+e = dodge_burn(e, sun, 0.3)
+e = blend(e, white_balance(e, 0.25), sun)
+e = dodge_burn(e, intersect(person, invert(band)), -0.5)
+```
+
+When it works: overhead or steep high angle shots where flat ground fills the frame, in overcast light, so a sun direction is believable. When it does not: tested on an eye level field shot with a backlit sky, the shaft did not read as light and only darkened the ground. Never let the shaft cross the sky. Without the reel's global settings, the shade needs about -1.0 to -1.2 stops to show; -0.6 alone lowers on-screen brightness by only about a sixth. A ground mask made with a long soft gradient halves the effect in the middle distance; give it a firm edge at the horizon.
+
+### Studying short reels
+
+Most tutorials the member saves are short, music only reels whose teaching is on screen text and the caption. Run `study_video.py` with `--every 2`, then read full resolution frames of the text, not the contact sheets, which are too small for slider numbers. Record exactly what is shown, and say what is not shown (global settings "in the comments", a rim light's values) instead of guessing it.

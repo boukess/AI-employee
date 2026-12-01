@@ -87,10 +87,22 @@ def sheets(stills, out, per=12, cols=3, thumb=420):
     return made
 
 
+def audio(video):
+    """Decode the soundtrack with ffmpeg to 16 kHz mono float. Whisper's own decoder (PyAV)
+    breaks when its version drifts from faster-whisper's, and phone recordings may have no audio."""
+    import numpy as np
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(video), "-vn", "-ac", "1", "-ar", "16000",
+                        "-f", "f32le", "-"], capture_output=True)
+    return np.frombuffer(r.stdout, np.float32) if r.returncode == 0 else np.zeros(0, np.float32)
+
+
 def transcribe(video, model_name):
+    samples = audio(video)
+    if samples.size < 16000 or float(abs(samples).max()) < 1e-3:
+        return [], "none (silent)"
     from faster_whisper import WhisperModel
     model = WhisperModel(model_name, device="cpu", compute_type="int8")
-    segs, info = model.transcribe(str(video), vad_filter=True, beam_size=1)
+    segs, info = model.transcribe(samples, vad_filter=True, beam_size=1)
     return [(s.start, s.text.strip()) for s in segs], info.language
 
 
