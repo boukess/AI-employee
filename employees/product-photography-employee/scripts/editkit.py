@@ -615,6 +615,59 @@ def dodge_burn(img, mask, ev, keep_color=True):
     return blend(img, lit, mask)
 
 
+def remove(img, mask, grain=True):
+    """Erase a small distraction (a stray leaf, litter, a sensor spot) by filling it from around it.
+
+    Works on even surroundings: pavement, sand, grass, sky, a wall. It is not generative fill:
+    it cannot rebuild a face, a pattern or a straight edge running through the hole, so keep
+    masks small and check the result at 100 percent. Grain from the surroundings is added back
+    so the patch does not look smooth. Never remove anything from a person's face or body.
+    """
+    m8 = (np.clip(mask, 0, 1) > 0.5).astype(np.uint8)
+    if not m8.any():
+        return img
+    m8 = cv2.dilate(m8, np.ones((5, 5), np.uint8))
+    radius = max(3, int(max(img.shape[:2]) / 300))
+    src = (np.clip(img, 0, 1) * 255).astype(np.uint8)
+    filled = cv2.inpaint(src, m8, radius, cv2.INPAINT_TELEA).astype(np.float32) / 255.0
+    if grain:
+        # Heal: keep the smooth fill's tone and colour, borrow real texture from the best
+        # matching nearby patch. Random noise looks like noise; borrowed gravel looks like gravel.
+        sig = 2.0
+        detail = img - cv2.GaussianBlur(img, (0, 0), sig)
+        base = cv2.GaussianBlur(filled, (0, 0), sig)
+        H, W = m8.shape
+        n, lab, stats, _ = cv2.connectedComponentsWithStats(m8)
+        for i in range(1, n):
+            x, y, bw, bh, _ = stats[i]
+            pad = max(8, int(0.3 * max(bw, bh)))
+            x0, y0, x1, y1 = max(0, x - pad), max(0, y - pad), min(W, x + bw + pad), min(H, y + bh + pad)
+            hole = (lab[y0:y1, x0:x1] == i)
+            ring = cv2.dilate(hole.astype(np.uint8), np.ones((9, 9), np.uint8)).astype(bool) & ~hole
+            best, best_cost = None, None
+            # search sideways first (texture on the ground runs in rows), then a little up and down
+            for dy in (0, -bh // 2, bh // 2, -bh, bh):
+                for dx in range(-3 * bw, 3 * bw + 1, max(2, bw // 4)):
+                    if dx == 0 and dy == 0:
+                        continue
+                    sx0, sy0 = x0 + dx, y0 + dy
+                    if sx0 < 0 or sy0 < 0 or sx0 + (x1 - x0) > W or sy0 + (y1 - y0) > H:
+                        continue
+                    if m8[sy0:sy0 + (y1 - y0), sx0:sx0 + (x1 - x0)][hole].any():
+                        continue
+                    donor = img[sy0:sy0 + (y1 - y0), sx0:sx0 + (x1 - x0)]
+                    cost = float(((donor[ring] - img[y0:y1, x0:x1][ring]) ** 2).mean()) if ring.any() else 0.0
+                    if best_cost is None or cost < best_cost:
+                        best, best_cost = (sx0, sy0), cost
+            if best is not None:
+                sx0, sy0 = best
+                d = detail[sy0:sy0 + (y1 - y0), sx0:sx0 + (x1 - x0)]
+                patch = filled[y0:y1, x0:x1]
+                patch[hole] = np.clip(base[y0:y1, x0:x1] + d, 0, 1)[hole]
+    soft = cv2.GaussianBlur(m8.astype(np.float32), (0, 0), 1.5)
+    return blend(img, filled, soft)
+
+
 def unsharp(img, amount=0.5, radius=1.0, threshold=0.0, mask=None):
     """Luminance unsharp mask. threshold skips smooth areas such as skin and sky."""
     L = luminance(img)
@@ -706,6 +759,9 @@ def selftest():
     checks.append(("white balance warms", float(white_balance(img, 0.5)[..., 0].mean()) > float(img[..., 0].mean())))
     sub = subject(np.where((np.abs(x - 200) < 60) & (np.abs(y - 150) < 60), 0.9, 0.1)[..., None].repeat(3, 2).astype(np.float32), (0.25, 0.2, 0.75, 0.8))
     checks.append(("grabcut finds subject", float(sub[150, 200]) > 0.5 and float(sub[10, 10]) < 0.5))
+    spot = img.copy(); spot[140:160, 190:210] = 1.0
+    gone = remove(spot, (np.abs(x - 200) < 12) & (np.abs(y - 150) < 12))
+    checks.append(("remove erases a spot", float(np.abs(gone[150, 200] - img[150, 200]).max()) < 0.15))
     hazy = dehaze(img, -0.5)
     checks.append(("negative dehaze softens contrast", float(hazy.std()) < float(img.std())))
     band = light_band((100, 200), (0.5, 0.5), 0, width=0.2, softness=0.05)

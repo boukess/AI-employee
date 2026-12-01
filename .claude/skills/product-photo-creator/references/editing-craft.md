@@ -247,9 +247,14 @@ Two more reels from the same creator (a tree tunnel road and a wet street at nig
 | 2 | A bright corner or the top of the frame | -Exposure, -Highlights |
 | 3 | The light source (sun, sky break, gap in the trees, lamps) | +Exposure, -Dehaze |
 | 4 | Where the eye should end (the subject, or the vanishing point) | +Exposure, +Clarity, +Texture |
-| 5 | Last, whole frame | Colour grade |
+| 4b | Stray distractions away from the subject | Remove |
+| 5 | Last, whole frame | Colour grade: subject keeps its warmth, surroundings cooled |
 
 The colour grade closes every one of them. Tree tunnel: greens to olive and gold (`hsl({"green": {"h": -25, "s": -0.3}})`), warm highlights (40 at 0.18), a little teal in the shadows (195 at 0.1). Night street: amber lamp light over teal shadows. Two lessons from testing the grade on member photos: a night photo is mostly shadow, so a shadow grade of 0.18 tints the whole frame and turned a white shirt green; use about 0.08 and blend it through `invert(subject)`. And grade to the real light: amber suits sodium street lamps, not magenta stage lights or flash.
+
+A fifth reel (autumn leaves on paving) adds two things to the template. **Remove distractions** between steps 3 and 4: stray objects away from the subject are erased so it stands alone (`remove(img, mask)`). And the grade **keeps the subject warm and cools everything around it**: amber leaves on cold blue grey stone.
+
+**Removing things** (`remove`): for small, separate distractions on an even background (a stray leaf, litter, a cable, a sensor spot), never on a person. Brush the mask over the whole object, generously, stems and shadows included; anything left outside the mask stays, and an automatic colour mask catches only parts of an object and leaves half erased blotches. `remove` fills from the surroundings and then borrows real texture from the best matching nearby patch, because a smooth fill with random grain reads as a blurred patch. Check at 100 percent; it cannot rebuild a straight edge, a pattern or a face running through the hole.
 
 **Negative dehaze** (`dehaze` with a negative amount) is new from these reels: it drifts an area towards the colour of the brightest light, lowers its contrast and adds a soft glow. Keep it inside a light source mask. On a member photo with a plain pale sky, hazing the whole sky flattened its warm gradient; limiting it to the brightest part kept the gradient and glowed only at the horizon. With no sun in frame the effect should stay subtle. Never put negative dehaze on the subject or on skin.
 
