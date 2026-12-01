@@ -181,6 +181,7 @@ These are starting points. Read the photo first and back off anything it does no
 | Indoor gym or night game | Neutralize on a white line or jersey, green tint correction, denoise 0.5, clarity 0.15 masked to players, crop tight |
 | Event at night | Neutralize, denoise, lift faces with dodge, keep the ambient light colour |
 | Street | Clarity 0.2, RGB S 0.05, lower saturation 0.1 to 0.2, cool shadows |
+| Moody scene with a light source (park, beach, forest road, night street) | The four reel "guide the eye" template in Learned from video: sink the foreground and corners, +exposure and -dehaze on the light, clarity and texture where the eye ends, grade last |
 | Product on white | Neutralize on the background, white point so the background reaches pure white without clipping the product, texture 0.15 on the product, no vignette, no grade |
 
 ## 11. Review and delivery
@@ -237,6 +238,18 @@ e = dodge_burn(e, feather(person, 3), 0.2)
 e = clarity(e, 0.25, mask=person)
 e = texture(e, 0.25, mask=person)
 ```
+
+Two more reels from the same creator (a tree tunnel road and a wet street at night) repeat the method exactly, so it is now the most confirmed pattern in this file. Four reels, one template:
+
+| Step | Area | Moves |
+|---|---|---|
+| 1 | Foreground (bottom gradient) | -Exposure, -Shadows (or -Highlights if it is bright sand or flash lit grass) |
+| 2 | A bright corner or the top of the frame | -Exposure, -Highlights |
+| 3 | The light source (sun, sky break, gap in the trees, lamps) | +Exposure, -Dehaze |
+| 4 | Where the eye should end (the subject, or the vanishing point) | +Exposure, +Clarity, +Texture |
+| 5 | Last, whole frame | Colour grade |
+
+The colour grade closes every one of them. Tree tunnel: greens to olive and gold (`hsl({"green": {"h": -25, "s": -0.3}})`), warm highlights (40 at 0.18), a little teal in the shadows (195 at 0.1). Night street: amber lamp light over teal shadows. Two lessons from testing the grade on member photos: a night photo is mostly shadow, so a shadow grade of 0.18 tints the whole frame and turned a white shirt green; use about 0.08 and blend it through `invert(subject)`. And grade to the real light: amber suits sodium street lamps, not magenta stage lights or flash.
 
 **Negative dehaze** (`dehaze` with a negative amount) is new from these reels: it drifts an area towards the colour of the brightest light, lowers its contrast and adds a soft glow. Keep it inside a light source mask. On a member photo with a plain pale sky, hazing the whole sky flattened its warm gradient; limiting it to the brightest part kept the gradient and glowed only at the horizon. With no sun in frame the effect should stay subtle. Never put negative dehaze on the subject or on skin.
 
