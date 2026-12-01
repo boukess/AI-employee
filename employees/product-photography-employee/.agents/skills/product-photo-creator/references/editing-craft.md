@@ -256,6 +256,21 @@ A fifth reel (autumn leaves on paving) adds two things to the template. **Remove
 
 **Removing things** (`remove`): for small, separate distractions on an even background (a stray leaf, litter, a cable, a sensor spot), never on a person. Brush the mask over the whole object, generously, stems and shadows included; anything left outside the mask stays, and an automatic colour mask catches only parts of an object and leaves half erased blotches. `remove` fills from the surroundings and then borrows real texture from the best matching nearby patch, because a smooth fill with random grain reads as a blurred patch. Check at 100 percent; it cannot rebuild a straight edge, a pattern or a face running through the hole.
 
+**How hard to push.** When the member asks for this look, go extreme; the gentle numbers above are a floor, not the target. A first, restrained edit of a member portrait (subject lift 0.15 ev, foreground -0.4) was judged too safe. What the member wanted, on a daylight portrait on rock under a tree:
+
+```python
+e = dodge_burn(img, scene, -0.5)          # everything except subject, a halo round them, and the light
+e = dodge_burn(e, foreground, -1.3)       # plus shadows -0.5 inside the same mask
+e = dodge_burn(e, dark_side, -0.9)        # plus highlights -0.6 inside the same mask
+e = dodge_burn(e, bright_rock, -0.6)      # whatever bright area competes with the subject
+e = dodge_burn(e, light, 0.3); e = dehaze(e, -0.5, mask=light)
+e = dodge_burn(e, subject, 0.35); e = clarity(e, 0.35, mask=subject); e = texture(e, 0.3, mask=subject)
+e = curve(e, [(0, 0), (0.22, 0.15), (0.5, 0.5), (0.85, 0.9), (1, 1)], r=[(0, 0), (0.25, 0.21), (0.5, 0.5), (1, 1)])
+# greens to olive, grade the scene (200 at 0.14, 36 at 0.22) through invert(subject), vignette -0.35
+```
+
+A median luma near 0.28 afterwards is the intended mood, not underexposure. Keep the subject ungraded so skin and clothing stay true.
+
 **Negative dehaze** (`dehaze` with a negative amount) is new from these reels: it drifts an area towards the colour of the brightest light, lowers its contrast and adds a soft glow. Keep it inside a light source mask. On a member photo with a plain pale sky, hazing the whole sky flattened its warm gradient; limiting it to the brightest part kept the gradient and glowed only at the horizon. With no sun in frame the effect should stay subtle. Never put negative dehaze on the subject or on skin.
 
 ### Studying short reels
