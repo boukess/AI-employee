@@ -76,3 +76,5 @@ employees/*/studio-work/training/**/*.webm
 employees/*/studio-work/training/*/frames/
 employees/*/studio-work/training/*/sheet-*.jpg
 __pycache__/
+# Product Photography Employee: finished edits of real people stay on the member machine, never in the repo.
+employees/*/studio-work/outputs/edits/
