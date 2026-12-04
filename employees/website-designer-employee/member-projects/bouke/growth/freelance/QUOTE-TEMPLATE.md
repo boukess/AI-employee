@@ -62,7 +62,7 @@ Monthly (optional): {plan name}, ${amount} a month, starting {date}, cancel with
 
 ### Payment
 
-50 percent deposit (${deposit}) to start, 50 percent on delivery. Projects over $3,000: 40 percent to start, 30 percent at the midpoint review, 30 percent on delivery. Pay by the Stripe or PayPal link on the invoice.
+Packages up to $2,000: 50 percent deposit (${deposit}) to start, 50 percent on delivery. Packages over $2,000: 40 percent to start, 30 percent at the midpoint review, 30 percent on delivery. Pay by the Stripe or PayPal link on the invoice.
 
 To accept, reply "approved" to this email and I'll send the deposit invoice.
 
@@ -70,18 +70,18 @@ To accept, reply "approved" to this email and I'll send the deposit invoice.
 
 ### Example line items (copy and adjust)
 
-**Website:** "Business site, 5 pages (Home, Services, About, Reviews, Contact), mobile layout, booking form, basic SEO, Vercel hosting setup, one revision round per page: $1,800"
+**Website:** "Website Starter: 5 pages (Home, Services, About, Reviews, Contact), mobile first design, booking form, basic SEO, hosting and domain setup, one revision round per page: $2,000"
 
-**Content:** "Content Starter, December: 12 posts with captions for Instagram and Facebook, monthly calendar, approval before anything posts: $500 a month"
+**Content:** "Content Growth, January to March: 12 posts and 4 short videos a month for Instagram and Facebook, monthly newsletter, monthly report and strategy call, approval before anything posts: $5,000"
 
-**Program:** "Single automation: new website orders copied into your inventory sheet and a confirmation email sent to the customer, with a weekly summary to you: $600"
+**Program:** "Programs Starter: workflow audit, then 3 automations: website orders into your inventory sheet, a confirmation email to each customer, and a weekly summary to you: $2,000"
 
-**Leads:** "Full follow up system: website and Instagram leads into one sheet, instant text and email reply, 3 step follow up over 7 days, online booking link, reminder to you for every hot lead: $1,800. Monthly management: $250 a month"
+**Leads:** "Leads Premium: website, Instagram and missed call leads into one pipeline, instant text and email reply, 3 step follow up over 7 days, online booking, win back campaign for past customers, 3 months of management and weekly reports: $10,000"
 
 ## Standard terms (put on page 2 of every quote)
 
 1. **Scope.** The quote covers the items listed. New requests are quoted separately before work starts.
-2. **Revisions.** One round of revisions per deliverable is included. More rounds are billed at $65 an hour.
+2. **Revisions.** One round of revisions per deliverable is included. More rounds are billed at $85 an hour.
 3. **Ownership.** When the final payment clears, you own the finished site, content and code. BOUKE may show the work in its portfolio unless you ask it not to.
 4. **Third party costs.** Domains, hosting plans, paid apps and ad spend are paid by you, directly to the provider.
 5. **Delays.** Timelines assume feedback within 2 business days. If a project is paused for more than 30 days by the client, the remaining balance for completed work is due.

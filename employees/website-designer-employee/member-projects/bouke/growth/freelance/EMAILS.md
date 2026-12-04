@@ -23,7 +23,7 @@ Hi {first name},
 
 I was looking at {business} online and noticed {noticed: e.g. the site takes a while to load on my phone and there's no way to book without calling}.
 
-I build fast, mobile first sites for small businesses, set up so people can book, buy or call in one tap. A one page site starts at $750 and a full business site at $1,800.
+I build fast, mobile first sites for small businesses, set up so people can book, buy or call in one tap. Website packages run from $2,000 for a sharp 5 page site to $10,000 for an online store or web app.
 
 Would a 45 minute call to look at what would help most be useful? The consultation is $49 and comes off the project if you go ahead.
 
@@ -37,7 +37,7 @@ Hi {first name},
 
 I came across {business} on {platform}. {noticed: e.g. your customers clearly love the Saturday specials, judging by the reviews, but the last post was in August}.
 
-I plan and make content for small businesses: posts, short videos and emails built around what customers already ask about, written in your voice. Monthly content starts at $500 for 12 posts and a calendar, or $350 for a one off campaign.
+I plan and make content for small businesses: posts, short videos and emails built around what customers already ask about, written in your voice. Three month content packages run from $2,000 (12 posts a month and a calendar) to $10,000 (video, campaigns and ads).
 
 Want me to send three post ideas for {business}, free, so you can see the style?
 
@@ -51,7 +51,7 @@ Hi {first name},
 
 {noticed: e.g. I saw you take catering orders through a form and confirm each one by email}. That kind of thing usually eats a few hours a week that a small program can take over.
 
-I build small tools and automations for businesses like yours: orders straight into your spreadsheet, invoices sent automatically, weekly reports that write themselves. A single automation starts at $600, and a $250 workflow audit (credited back if you build) shows exactly where your hours go.
+I build small tools and automations for businesses like yours: orders straight into your spreadsheet, invoices sent automatically, weekly reports that write themselves. Packages run from $2,000 (an audit plus up to 3 automations) to $10,000 (a custom tool built around your process).
 
 Is there one task your team would happily never do again? I'd like to hear it.
 
@@ -65,7 +65,7 @@ Hi {first name},
 
 {noticed: e.g. your Instagram says "DM to book" and the website only lists a phone number}. When a lead comes in after hours or on a busy day, it's easy for it to go cold.
 
-I set up simple systems that catch every inquiry from your site, calls and socials in one place, reply instantly, and remind you to follow up. Lead capture starts at $900, and a full follow up system with online booking at $1,800.
+I set up simple systems that catch every inquiry from your site, calls and socials in one place, reply instantly, and remind you to follow up. Packages run from $2,000 for lead capture with instant replies to $10,000 for a full sales pipeline that I manage for 3 months.
 
 Worth a quick call to see how many leads might be slipping through? The $49 consultation comes off any project.
 
@@ -79,7 +79,7 @@ Hi {first name},
 
 I noticed {noticed}. I think {one sentence on what you would fix and why it matters to them}.
 
-I'm a freelancer who helps small businesses with websites, content, time saving automations and lead follow up. Each project is planned around the business on a $49 consultation, credited back if you go ahead. Rates and details: frbouke.com/hire
+I'm a freelancer who helps small businesses with websites, content, time saving automations and lead follow up. Each project is planned around the business on a $49 consultation, credited back if you go ahead. Packages run $2,000 to $10,000; the services guide is attached and online at frbouke.com/hire
 
 Open to a short call?
 

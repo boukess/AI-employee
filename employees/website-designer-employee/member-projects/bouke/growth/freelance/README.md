@@ -4,7 +4,9 @@ Everything needed to start selling freelance services. Written 2026-12-04.
 
 | File | What it is |
 |---|---|
-| [RATES.md](RATES.md) | The rate card. **The one place prices live.** The website page `dist/hire.html` copies these numbers, so change both together |
+| [RATES.md](RATES.md) | The rate card: packages from $2,000 to $10,000. **The one place prices live.** The website page and the PDF copy these numbers, so change them together |
+| [BOUKE-Services-and-Pricing.pdf](BOUKE-Services-and-Pricing.pdf) | The services guide to attach to emails. Built from `pdf/services.html`; also downloadable at frbouke.com/BOUKE-Services-and-Pricing.pdf |
+| [INTRO-EMAIL.md](INTRO-EMAIL.md) | The main outreach email: "I'm a freelancer, could I work on {project} for your company?" |
 | [PROFILE.md](PROFILE.md) | Your freelancer profile: headline, bios in three lengths, and paste ready versions for LinkedIn, Upwork, Fiverr and Google Business |
 | [EMAILS.md](EMAILS.md) | Cold email drafts for each of the four services, follow ups, and the emails you send after someone books |
 | [QUOTE-TEMPLATE.md](QUOTE-TEMPLATE.md) | The consultation call checklist, the quote you send after it, and your standard terms |
@@ -17,7 +19,7 @@ Website page: **frbouke.com/hire.html** (also `/hire`). The menu and footer on e
 1. A business finds you (your email, the website, or a profile) and books the **$49 consultation**.
 2. On the 45 minute call you use the checklist in QUOTE-TEMPLATE.md.
 3. Within two business days you send the written plan and fixed quote.
-4. They pay a 50 percent deposit, you build, they pay the rest on delivery. The $49 comes off the first invoice if they book within 30 days.
+4. They pay the deposit (see RATES.md for the split), you build, they pay the rest in milestones. The $49 comes off the first invoice if they book within 30 days.
 
 ## Your first 7 days
 
@@ -41,3 +43,15 @@ Aim for 10 to 15 new emails a day, not hundreds. Personal emails from a normal G
 - Stop the sequence the moment someone replies.
 - Never claim a result, client or review you do not have.
 - Only email business addresses that are published for business contact.
+
+## Rebuilding the PDF after a price change
+
+Edit `pdf/services.html`, then from this folder:
+
+```bash
+node -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.cwd()+'/pdf/services.html',{waitUntil:'networkidle'});await p.pdf({path:'BOUKE-Services-and-Pricing.pdf',format:'Letter',printBackground:true,preferCSSPageSize:true});await b.close()})()"
+```
+
+```bash
+cp BOUKE-Services-and-Pricing.pdf ../../dist/
+```

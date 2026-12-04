@@ -48,19 +48,19 @@ frbouke.com/hire · boukeorg@gmail.com
 ## Upwork
 
 - **Title:** Web Developer and Automation Builder for Small Businesses
-- **Hourly rate:** $65 (matches the front end rate in RATES.md)
+- **Hourly rate:** $85 (matches the out of scope rate in RATES.md)
 - **Overview:** the full bio, with the frbouke.com line removed (Upwork removes outside contact details).
 - **Skills:** HTML, CSS, JavaScript, Landing Page, Website Development, Shopify, Stripe, Vercel, Automation, Zapier, CRM Setup, Lead Generation, Content Writing, Video Editing.
-- **Project catalog:** list the four lowest starting rates from RATES.md as fixed price projects ($750 landing page, $350 campaign pack, $600 single automation, $900 lead capture).
+- **Project catalog:** list the four Starter packages from RATES.md as $2,000 fixed price projects, with Growth ($5,000) and Premium ($10,000) as the higher tiers.
 
 ## Fiverr gigs
 
 | Gig title | Basic | Standard | Premium |
 |---|---|---|---|
-| I will build a fast landing page for your small business | $750 one page | $1,800 up to 5 pages | Quote |
-| I will plan and write a month of social content for your business | $350 campaign | $500 monthly | $1,000 monthly with video |
-| I will automate a repetitive task in your business | $250 audit | $600 one automation | $1,200 AI employee setup |
-| I will set up lead capture and automatic follow up | $900 capture | $1,800 full system | Monthly $250 |
+| I will build a custom website for your small business | $2,000 up to 5 pages | $5,000 up to 12 pages with booking | $10,000 store or web app |
+| I will run your social content for 3 months | $2,000 posts and calendar | $5,000 adds video and newsletter | $10,000 adds campaigns and ads |
+| I will automate the repetitive work in your business | $2,000 up to 3 automations | $5,000 automations plus AI employee | $10,000 custom internal tool |
+| I will set up lead capture and automatic follow up | $2,000 capture and auto reply | $5,000 full follow up system | $10,000 pipeline plus 3 months managed |
 
 Fiverr takes 20 percent, so either accept the lower take or raise Fiverr prices by 25 percent.
 
