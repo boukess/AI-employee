@@ -98,6 +98,18 @@
       "destination": "/employees/website-designer-employee/member-projects/bouke/dist/about.html"
     },
     {
+      "source": "/hire.html",
+      "destination": "/employees/website-designer-employee/member-projects/bouke/dist/hire.html"
+    },
+    {
+      "source": "/hire",
+      "destination": "/employees/website-designer-employee/member-projects/bouke/dist/hire.html"
+    },
+    {
+      "source": "/hire.js",
+      "destination": "/employees/website-designer-employee/member-projects/bouke/dist/hire.js"
+    },
+    {
       "source": "/employee.html",
       "destination": "/employees/website-designer-employee/member-projects/bouke/dist/employee.html"
     },
