@@ -15,6 +15,9 @@ Research snapshot 2026-12-09. Use public 30-day live audience to prioritize disc
 | 16 | [Jynxzi](jynxzi/SKILL.md) | 30,499 | Competitive Energy #FF454F |
 | 17 | [xQc](xqc/SKILL.md) | 27,003 | Rapid Reaction #9FD6FF |
 Cross-check https://streamscharts.com/channels?platform=twitch&time=30-days (different observation window; IlloJuan 11.0M watched hours, TheBurntPeanut 10.6M, zackrawrr 9.1M). https://twitchtracker.com/channels/hours-watched/english (October 2026 snapshot). Twitch clip data: https://dev.twitch.tv/docs/api/reference/clips. CaseOh yellow motif: https://twitchtracker.com/caseoh_/streams/321280981977.
+## Custom creator profiles
+- [FluffyyFeah](fluffyyfeah/SKILL.md): Moonlit Studio, cozy gaming and creative art; small-channel growth baseline (not part of top ranking).
+
 ## Routing
 Normalize Twitch login; map caseoh_ to caseoh; load matching SKILL.md, never apply another creator's branding by default. Unknown creator: research public channel assets, language and clips, propose a new profile, fall back to existing TITLE-STYLE.md.
 Refresh ranking weekly and record source, date, window, language and metric. Collect 7/30-day clip samples via Helix before changing a preset. Treat each aesthetic as a test hypothesis, not a proven or official style. Private retention and social metrics require authorized access. Retain baseline style as control. No posting without documented rights and approval. See parent skill for publish constraints.
