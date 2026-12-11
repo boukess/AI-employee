@@ -1,0 +1,44 @@
+# Funding Assistant
+
+Single-owner FastAPI dashboard with PostgreSQL, local text templates and one in-process daily job. No external AI, SaaS account or API key. Only the owner handles applications.
+
+## Start on Linux
+
+Install Docker Engine with Compose v2 and OpenSSL. From a checkout of this branch run the following.
+
+```sh
+cd apps/funding-assistant
+./setup.sh
+docker compose ps
+```
+
+The first run generates two independent random secrets in a private, ignored `.env`. Open **http://127.0.0.1:8731/** on the server. Sign in as **owner** using APP_PASSWORD from that file. Read it in a private editor. Never paste it into chat or logs. The sample `.env.example` documents the keys. If managing your own file, generate independent hex values of at least 32 characters and set permissions to 600. Keep DB_PASSWORD consistent with the initialized database.
+
+For a remote server, forward the loopback port from your workstation with `ssh -N -L 8731:127.0.0.1:8731 user@server`, then use the same local URL. Keep the app on loopback. HTTP Basic requires a trusted local machine or encrypted tunnel. PostgreSQL has no published port. Do not expose either service through a public proxy.
+
+Repeat setup to rebuild. Use `docker compose down` to stop. Keep the named volume. Removing it deletes the database. Protect the host, Docker access, backups and downloaded packets with disk encryption and owner-only permissions. Data is stored locally in plaintext. Access logs and database statement logging are disabled. Keep actual records, tokens, financial identifiers and portal credentials out of source files, URLs and uploads. No attachments are needed.
+
+## First review
+
+1. Expand **Preview two draft packets** for a fictional studio grant and the scholarship checklist. These do not change the database.
+2. Open **Tracks and approved profile**. Approve only facts cleared for reuse, ideally in complete first-person sentences. Use separate state codes for the business, individual and student. CA and GA are examples. Blank means unknown. Disabling a track hides its listings and reminders and preserves its records.
+3. Under **Add opportunity or import CSV**, add a public HTTPS link, import the fictional `sample.csv`, or choose **Enable and add scholarship**. Links are recorded without fetching them. Open the official page yourself and enter verified details. Use the required state field only for a hard single-state rule. Record alternate paths and exceptions in the evidence.
+4. Click the listing title. Check the award, time zone, documents, application link and AI rules. Compare every criterion against approved facts. Choose Meets or Fails only after review and enter a reason. Save the assessment. A confirmed mismatch or elapsed exact cutoff means **Ineligible**. Pending evidence, review, profile, verification or exact cutoff means **Missing Information**. **Eligible** requires a documented positive review and passing automated checks. This is a screening result. The sponsor makes the decision.
+5. Prepare the packet. The outline and checklist work even with missing facts. Working answers assemble approved text under general prompts only for Allowed. Check the actual questions, limits, disclosures and permitted assistance. For restricted, prohibited or unknown rules, write independently outside the app. No automatic interpretation of policy text.
+6. Edit and save. Export a draft or approve it locally and follow the official link yourself. Exports are UTF-8 text with status, source details, checklist, outline and any answers. Profile changes reset the track's assessments. Listing and profile changes revoke approvals but preserve drafts for manual comparison. Replace outdated text before reapproval. Nothing submits, signs, pays, contacts a sponsor or transfers answers.
+
+## Imports and reminders
+
+CSV is UTF-8, with a header and a total request limit of 1 MB. Only `track,url` are required. Track is `business`, `creator` or `scholarship`. Optional fields are `title,apply,deadline,zone,amount,evidence,state,documents,verified,policy,terms`. Quote multiline documents and fields with commas. Policy values are Unknown, Allowed, Restricted and Prohibited. Use public HTTPS links without credentials. Invalid rows roll back the batch. The same normalized URL within a track is imported once, ignoring host case, trailing slashes, query order and utm_ parameters. Distinct URLs and tracks stay separate. Manually reviewed listings are protected from feed overwrites. Recheck them yourself.
+
+Use YYYY-MM-DD for verification and date-only deadlines. For exact deadlines use YYYY-MM-DD HH:MM and an IANA zone such as America/Los_Angeles or America/New_York. Ambiguous or nonexistent local times are rejected. Date-only deadlines never imply midnight. The dashboard shows reminders within 30 days, 7 days and 24 hours and flags missing cutoffs. Check the dashboard for reminders. There is no external delivery.
+
+Run one web instance and one worker. The scheduler checks for a missing UTC day on startup and every five minutes. One daily run refreshes feeds and stores reminder notices. The dashboard recalculates urgency on reload, including new imports. Failed feeds display a warning and retain previous listings. The next daily run retries. Set FEEDS=off and rerun setup to use manual imports only.
+
+- [Grants.gov search2](https://grants.gov/api/common/search2) uses public posted searches for technology, small business, photography, music production, content creation, artists, arts and individuals. Up to ten hits per query. Search results can lack eligibility details.
+- [California Grants Portal dataset](https://data.ca.gov/@california-state-library/california-grants-portal/r/111c8c88-21f6-453c-ae2c-b4785a0624f5) uses the CKAN DataStore, up to 10,000 rows, filtering active or forecast listings by applicant type. These are leads only. Discovery is not exhaustive and does not infer location. Outbound HTTPS to api.grants.gov and publish.data.ca.gov is needed for live updates. No profile data goes into searches. Feed verification dates reflect when the stored listing version was fetched. Check the original notice for changes or withdrawals.
+- [General Scholarship](https://www.sbscholarship.org/general-scholarship-program/) and [eligibility](https://www.sbscholarship.org/eligibility/) checked 2026-12-11. The [cycle page](https://www.sbscholarship.org/re-applicants/) identifies 2027-28. The public general page gives January 31 without a full timestamp. Verify the year, time, zone, award, exceptions and AI rules in the current application. The starting record keeps unconfirmed values unknown.
+
+## Tests
+
+With the stack running, execute `docker compose exec -T web python -m unittest -v`. Tests use fake applicants, mocked public feeds and disposable PostgreSQL schemas. They cover duplicates, missing facts, time zones and clock changes, scheduled reminders, access controls, drafting, approval, export, stale updates and the manual-only boundary.
