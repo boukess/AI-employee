@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video gallery | BOUKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05060a;--panel:#10121a;--ink:#f3f4f8;--muted:#9aa0b4;--accent:#c4b5fd;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "DM Sans",system-ui,sans-serif}a{color:inherit}a:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wrap{width:min(100% - 32px,1100px);margin:auto}
+header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:16px}.brand{font:700 1rem "Archivo",sans-serif;letter-spacing:.18em;text-decoration:none}.back{color:var(--muted)}
+.hero{padding:clamp(3rem,8vw,6rem) 0 2.5rem;background:radial-gradient(ellipse at 73% 110%,rgba(143,180,255,.26),transparent 67%)}
+.kicker,small{color:var(--muted);letter-spacing:.15em;font-weight:600;font-size:.75rem}h1,h2{font-family:"Archivo",system-ui,sans-serif;line-height:1.1}h1{margin:.4rem 0;font-size:clamp(2.4rem,8vw,5rem);font-weight:300;text-transform:uppercase}h2{font-size:1.15rem;overflow-wrap:anywhere}.muted{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(255px,1fr);align-items:start;gap:20px;padding-block:26px 56px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.panel h2{margin:.1rem 0 .8rem}video{display:block;width:100%;background:#000;border-radius:10px;max-height:70vh;aspect-ratio:16/9;object-fit:contain}ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.clip{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;overflow-wrap:anywhere}.clip small{grid-column:1/-1}.clip:hover,.clip[aria-current]{border-color:var(--accent);background:#171a24}.direct{display:inline-block;color:var(--accent)}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
+</style></head><body>
+<header><nav class="wrap"><a class="brand" href="https://frbouke.com/">BOUKE</a><a class="back" href="https://frbouke.com/">Back to FRBOUKE</a></nav></header>
+<main>
+<section class="hero"><div class="wrap"><span class="kicker">BOUKEOS · VIDEO LIBRARY</span><h1>Every frame.</h1><p class="muted">The original MOVs, in one place.</p></div></section>
+<div class="wrap layout"><section class="panel" aria-label="Video player"><h2 id="now">Choose a clip</h2>
+<video id="player" controls playsinline preload="none" aria-labelledby="now"></video>
+<p class="muted" id="status" role="status">Select a file to load it. Nothing plays automatically.</p>
+<a id="direct" class="direct" hidden>Open original MOV</a></section>
+<section class="panel" aria-labelledby="clips"><h2 id="clips">The collection</h2><ul><li><a class="clip" data-video="IMG_0351.MOV" href="https://boukeos.duckdns.org/IMG_0351.MOV"><small>CLIP 01</small><strong>IMG_0351.MOV</strong><span aria-hidden="true">▶</span></a></li>
+<li><a class="clip" data-video="IMG_0354.MOV" href="https://boukeos.duckdns.org/IMG_0354.MOV"><small>CLIP 02</small><strong>IMG_0354.MOV</strong><span aria-hidden="true">▶</span></a></li>
+<li><a class="clip" data-video="IMG_0355.MOV" href="https://boukeos.duckdns.org/IMG_0355.MOV"><small>CLIP 03</small><strong>IMG_0355.MOV</strong><span aria-hidden="true">▶</span></a></li>
+<li><a class="clip" data-video="IMG_0357.MOV" href="https://boukeos.duckdns.org/IMG_0357.MOV"><small>CLIP 04</small><strong>IMG_0357.MOV</strong><span aria-hidden="true">▶</span></a></li>
+<li><a class="clip" data-video="IMG_0358.MOV" href="https://boukeos.duckdns.org/IMG_0358.MOV"><small>CLIP 05</small><strong>IMG_0358.MOV</strong><span aria-hidden="true">▶</span></a></li>
+<li><a class="clip" data-video="IMG_0361.MOV" href="https://boukeos.duckdns.org/IMG_0361.MOV"><small>CLIP 06</small><strong>IMG_0361.MOV</strong><span aria-hidden="true">▶</span></a></li>
+<li><a class="clip" data-video="IMG_0364.MOV" href="https://boukeos.duckdns.org/IMG_0364.MOV"><small>CLIP 07</small><strong>IMG_0364.MOV</strong><span aria-hidden="true">▶</span></a></li>
+<li><a class="clip" data-video="IMG_0365.MOV" href="https://boukeos.duckdns.org/IMG_0365.MOV"><small>CLIP 08</small><strong>IMG_0365.MOV</strong><span aria-hidden="true">▶</span></a></li>
+<li><a class="clip" data-video="IMG_0366.MOV" href="https://boukeos.duckdns.org/IMG_0366.MOV"><small>CLIP 09</small><strong>IMG_0366.MOV</strong><span aria-hidden="true">▶</span></a></li></ul></section></div>
+</main>
+<script>
+(() => {
+  const player = document.getElementById('player');
+  const status = document.getElementById('status');
+  const title = document.getElementById('now');
+  const direct = document.getElementById('direct');
+  const links = [...document.querySelectorAll('[data-video]')];
+  async function choose(link) {
+    const filename = link.dataset.video;
+    player.pause();
+    links.forEach(item => item.removeAttribute('aria-current'));
+    link.setAttribute('aria-current','true');
+    title.textContent = filename;
+    direct.href = link.href;
+    direct.hidden = false;
+    status.textContent = 'Loading ' + filename + '…';
+    player.src = link.href;
+    player.load();
+    if (matchMedia('(max-width: 700px)').matches) title.scrollIntoView({block:'center'});
+    try { await player.play(); } catch {
+      if (player.src === link.href && !player.error) status.textContent = 'Press play to start the video.';
+    }
+  }
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    choose(link);
+  }));
+  player.addEventListener('playing', () => { status.textContent = ''; });
+  player.addEventListener('error', () => {
+    status.textContent = 'This file is unavailable or cannot play in this browser. Try opening the original MOV.';
+  });
+})();
+</script></body></html>
