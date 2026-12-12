@@ -85,6 +85,18 @@
       </div>
     </section>
 
+    <section class="h-section h-wrap" id="featured-video" aria-labelledby="featured-video-title">
+      <h2 id="featured-video-title">Featured video</h2>
+      <video id="frbouke-video" controls playsinline preload="none"
+             aria-labelledby="featured-video-title"
+             style="display:block;width:100%;max-width:860px;max-height:75vh;background:#000;border-radius:16px">
+        <source id="frbouke-video-source" src="https://boukeos.duckdns.org/IMG_0351.MOV" type="video/quicktime" />
+        Your browser does not support the built-in video player.
+      </video>
+      <p id="frbouke-video-status" role="status" hidden></p>
+      <p><a href="https://boukeos.duckdns.org/IMG_0351.MOV">Open the original MOV</a></p>
+    </section>
+
     <section class="h-section h-wrap" aria-labelledby="shop-h">
       <h2 id="shop-h">Shop BOUKE</h2>
       <div class="h-cards" id="h-cards">
@@ -124,5 +136,16 @@
   </footer>
   <script src="./shell.js"></script>
   <script src="./home.js"></script>
+  <script>
+    (() => {
+      const status = document.getElementById('frbouke-video-status');
+      function showVideoError() {
+        status.textContent = 'This video could not play here. Try opening the original MOV directly.';
+        status.hidden = false;
+      }
+      document.getElementById('frbouke-video').addEventListener('error', showVideoError);
+      document.getElementById('frbouke-video-source').addEventListener('error', showVideoError);
+    })();
+  </script>
 </body>
 </html>
