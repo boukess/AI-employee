@@ -42,3 +42,15 @@ Run one web instance and one worker. The scheduler checks for a missing UTC day 
 ## Tests
 
 With the stack running, execute `docker compose exec -T web python -m unittest -v`. Tests use fake applicants, mocked public feeds and disposable PostgreSQL schemas. They cover duplicates, missing facts, time zones and clock changes, scheduled reminders, access controls, drafting, approval, export, stale updates and the manual-only boundary.
+
+## Separate phone site on your server IP
+
+The optional HTTPS site shares the same owner login and PostgreSQL records. Only the desktop service schedules updates. The phone home screen shows reminders and links to all listings and packets. Use **Add** for links and CSV uploads, **Profile** for approved facts, and **Packets** for drafts. Refresh to see changes made on another device.
+
+1. Use a trusted private network. Connect your phone to the server's Wi-Fi or private VPN. Install iproute2 on Linux if `ip` is missing. Run `ip -4 -brief address` and identify the server's stable LAN or VPN address. Avoid Docker bridge addresses.
+2. Run `./phone.sh 192.168.1.42` from this directory, replacing the example IP with that address. This starts the normal stack and a separate TLS service bound to that single IP on TCP 8732. It accepts RFC 1918 and shared VPN addresses plus 127.0.0.1 for a server-only test. Do not forward the port through your router. Use Docker-aware firewall rules if other clients on that network should be excluded.
+3. Transfer **only** the public `.phone/192.168.1.42/phone-ca.crt` to the phone over a trusted channel, for example USB. Verify the printed SHA-256 fingerprint against the certificate before trusting it. Keep the server key and .env private. The script creates a local issuer for this IP and discards the signing key. Trusting a CA affects the whole device. Remove the certificate when retiring or replacing it.
+4. On iPhone, open the certificate, install the downloaded profile in Settings, then enable trust under General > About > Certificate Trust Settings. On Android, use Settings > Security > Encryption & credentials > Install a certificate > CA certificate (names vary). Skip installation on devices that disallow personal certificates.
+5. Open the printed address, for example `https://192.168.1.42:8732/`, and sign in as **owner** with APP_PASSWORD. Stop if your browser shows a certificate warning. Check the exact IP, time and certificate first. Use the browser's Add to Home Screen command for quick access.
+
+Run the same phone command to update both sites. The certificate lasts 364 days. Rerunning within a week of expiry or using a new IP generates a new issuer. Repeat the trust step. Use `./phone.sh stop` to stop only phone access. Stop it before taking down the desktop stack. The phone container uses a separate Compose overlay, so plain `docker compose down` does not manage it. Keep .phone excluded from Git and backups shared with others.

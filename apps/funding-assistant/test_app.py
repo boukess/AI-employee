@@ -120,6 +120,35 @@ class Flow(unittest.TestCase):
         self.assertEqual(result.status_code, 200, result.text[:160])
         return result.text
 
+    def test_phone_shares_records_without_starting_a_job(self):
+        self.post("/import", sample="1")
+        with (
+            patch.object(main, "phone_ip", "127.0.0.1"),
+            patch.object(main, "schedule") as job,
+        ):
+            with TestClient(main.app, base_url="https://127.0.0.1:8732") as phone:
+                self.assertEqual(phone.get("/").status_code, 401)
+                phone.auth = ("owner", main.password)
+                self.assertEqual(
+                    phone.get("/", headers={"host": "untrusted.example"}).status_code,
+                    400,
+                )
+                for view in ("today", "browse", "profile", "add", "packets"):
+                    page = phone.get("/?view=" + view)
+                    self.assertEqual(page.status_code, 200)
+                    self.assertIn("Phone navigation", page.text)
+                    self.assertEqual(page.headers["cache-control"], "no-store")
+                self.assertIn(SANTA_BARBARA["title"], phone.get("/?view=browse").text)
+                self.assertIn('name="csrf"', phone.get("/?view=add").text)
+                response = phone.post(
+                    "/item/1",
+                    data=dict(csrf=main.csrf, revision="1", action="generate"),
+                )
+                self.assertIn("CHECKLIST", response.text)
+                self.assertIn("/item/1#packet", phone.get("/?view=packets").text)
+            job.assert_not_called()
+        self.assertIn("CHECKLIST", self.client.get("/item/1").text)
+
     def test_packets_and_duplicates(self):
         self.post(
             "/profile",

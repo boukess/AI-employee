@@ -1,0 +1,77 @@
+{% extends "dashboard.html" %}
+{% block head %}
+<meta name="theme-color" content="#113f37">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Funding">
+<style>{% include 'phone.css' %}</style>
+{% endblock %}
+{% block header %}
+<header><a href="/">
+<svg width="29" height="29" viewBox="0 0 30 30" fill="none" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#c8f3b9"/><path d="M8 21V10h14M8 16h9" stroke="#19493b" stroke-width="3.5"/></svg>
+Funding Assistant</a><a class="plus" href="/?view=add" aria-label="Add opportunity">＋ Add</a></header>
+{% endblock %}
+{% block overview scoped %}
+{% set reminders=rows|selectattr('notice')|rejectattr('status','equalto','Ineligible')|list %}
+{% set packets=rows|selectattr('draft')|list %}
+{% if message=='saved' %}<p role="status">Profile saved. Changed facts reset assessments and approvals.</p>
+{% elif message.startswith('added-') %}<p role="status">{{ message.replace('-',' ')|capitalize }}. <a href="/?view=browse">View listings</a></p>{% endif %}
+{% if view=='add' %}
+<h1>Add funding</h1>
+{{ imports_form() }}
+{% elif view=='profile' %}
+<h1>My profile</h1>
+{{ profiles_form() }}
+{% else %}
+{% if view=='today' %}
+<h1>Today</h1>
+<div class="totals">
+<a href="/?view=browse"><strong>{{ rows|length }}</strong>Opportunities ›</a>
+<a href="/?view=packets"><strong>{{ packets|length }}</strong>Packets ›</a>
+</div>
+<h2>Deadline reminders</h2>
+{% set listings=reminders %}
+{% elif view=='packets' %}
+<h1>Application packets</h1>
+{% set listings=packets %}
+{% else %}
+<h1>Opportunities</h1>
+<div class="filters"><a href="/?view=browse" class="{{ 'chosen' if not track }}">All</a>
+{% for p in profiles if p.enabled %}<a class="{{ 'chosen' if p.track==track }}" href="/?view=browse&amp;track={{ p.track }}">{{ tracks[p.track] }}</a>{% endfor %}</div>
+{% set listings=rows %}
+{% endif %}
+{% for x in listings %}
+<a class="listing" href="/item/{{ x.id }}{{ '#packet' if view=='packets' }}">
+<small>{{ tracks[x.track] }} · {{ 'Approved' if x.approved else 'Draft' if x.draft else x.source }}</small>
+<h3>{{ x.info.title }} ›</h3>
+{% if view=='today' %}<b>{{ x.notice }}</b><br>{% endif %}
+{{ x.info.deadline or 'Deadline unknown' }} {{ x.info.zone }} · {{ x.info.amount or 'Award unknown' }}
+<div><span class="badge {{ x.status.split()[0] }}">{{ x.status }}</span></div>
+</a>
+{% else %}
+<section class="empty">
+<h3>{{ 'No upcoming reminders' if view=='today' else 'No packets yet' if view=='packets' else 'No listings here yet' }}</h3>
+{% if view=='packets' or rows %}
+<p>Open a listing to check the deadline and prepare a packet.</p>
+<a href="/?view=browse">Browse opportunities ›</a>
+{% else %}
+<p>Save a public link, import a CSV or start with the Santa Barbara scholarship.</p>
+<a href="/?view=add">Add an opportunity ›</a>
+{% endif %}</section>
+{% endfor %}
+{% if view=='today' %}
+<p class="sync">Last daily check<br>{% if run %}{{ run.day }} UTC · {{ run.status }}{% else %}Waiting for the first update{% endif %}</p>
+{% endif %}
+{% endif %}
+{% endblock %}
+{% block navigation %}
+<nav aria-label="Phone navigation">
+{% for id,label,path in [
+('today','Today','M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5h4'),
+('browse','Browse','M16 16l5 5M18 11a7 7 0 1 1-14 0 7 7 0 1 1 14 0'),
+('packets','Packets','M3 6h7l2 3h9v11H3zM3 12h18'),
+('profile','Profile','M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 6 0 1 1 16 0')] %}
+<a href="/?view={{ id }}" {% if view==id or (row and id=='browse') %}aria-current="page"{% endif %}>
+<svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ path }}" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"/></svg>
+{{ label }}</a>
+{% endfor %}</nav>
+{% endblock %}

@@ -11,3 +11,6 @@
 !compose.yaml
 !setup.sh
 !sample.csv
+
+!phone.sh
+!phone.yaml

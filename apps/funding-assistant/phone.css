@@ -1,0 +1,30 @@
+body{background:#f5f6f1;color:#173830}
+header{background:#113f37;padding:13px 18px;max-width:none}
+header a{color:white;display:flex;align-items:center;gap:9px;min-height:44px;letter-spacing:-.3px}
+header .plus{color:#d8ffca}
+main{max-width:620px;padding:14px 18px calc(106px + env(safe-area-inset-bottom))}
+h1{margin-bottom:20px;font:600 34px/1.1 Georgia,serif;letter-spacing:-1px}
+h2{font-size:19px;margin:24px 0 14px}
+.totals,.filters{display:flex;gap:10px;flex-wrap:wrap}
+.totals a{flex:1;background:#d8ebde;color:#153e36;padding:16px;border-radius:16px;font-size:14px;text-decoration:none;font-weight:600}
+.totals a+a{background:#eee4cf}
+.totals strong{display:block;font:600 36px Georgia;margin-bottom:6px}
+.filters a{font-size:14px;text-decoration:none;padding:11px 13px;border-radius:10px;background:#e6ebe5}
+.filters .chosen{background:#113f37;color:white}
+.empty a{display:inline-block;min-height:44px;padding-top:8px;font-weight:650}
+.listing{display:block;text-decoration:none;padding:17px;background:white;border-radius:15px;border:1px solid #dfe6df;margin:12px auto;font-size:14px;color:#425c53}
+.listing h3{font-size:18px;color:#143e33}
+.listing b{color:#8a4c12}
+.listing .badge{display:inline-block;margin-top:12px}
+.sync{font-size:13px;color:#54685e;margin-top:24px}
+section,details{padding:16px}
+.grid{grid-template-columns:100%;gap:0}
+.grid form+form{border-top:1px solid #d4dbd7;margin-top:16px;padding-top:12px}
+input:not([type=checkbox]),textarea,select,button{min-height:46px;font-size:16px;min-width:0;max-width:100%}
+input[type=checkbox]{height:22px;width:22px;vertical-align:middle}
+button{width:100%;margin-right:0}
+summary{padding:6px 0}
+nav{position:fixed;inset:auto 0 0;background:white;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #dce2da;padding:4px 0 calc(4px + env(safe-area-inset-bottom));gap:0}
+nav a{display:grid;justify-items:center;gap:3px;font-size:12px;color:#526a61;padding:8px 0}
+nav [aria-current]{font-weight:bold;color:#005344;background:#ecf6ed;border-radius:12px}
+html{scroll-padding-bottom:100px}

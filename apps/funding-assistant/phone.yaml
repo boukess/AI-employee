@@ -1,0 +1,35 @@
+services:
+  phone:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PHONE_IP:?Use phone.sh}:8732:3443"
+    environment:
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: funding
+      PGPASSWORD: ${DB_PASSWORD:?Run setup.sh}
+      APP_PASSWORD: ${APP_PASSWORD:?Run setup.sh}
+      PHONE_IP: ${PHONE_IP:?Use phone.sh}
+    volumes:
+      - ./.phone/${PHONE_IP}/server.crt:/tls/server.crt:ro
+      - ./.phone/${PHONE_IP}/server.key:/tls/server.key:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    command:
+      - uvicorn
+      - main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "3443"
+      - --ssl-keyfile
+      - /tls/server.key
+      - --ssl-certfile
+      - /tls/server.crt
+      - --no-access-log
+      - --no-proxy-headers

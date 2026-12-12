@@ -32,6 +32,7 @@ from domain import (
 from sources import SANTA_BARBARA
 from storage import add, daily, db, initialize
 
+phone_ip = os.environ.get("PHONE_IP")
 password = os.environ["APP_PASSWORD"]
 if len(password) < 16:
     raise RuntimeError("Set a longer APP_PASSWORD")
@@ -61,13 +62,19 @@ async def schedule():
 @asynccontextmanager
 async def lifespan(app):
     initialize()
+    if phone_ip:
+        yield
+        return
     task = asyncio.create_task(schedule())
     yield
     task.cancel()
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=[phone_ip] if phone_ip else ["localhost", "127.0.0.1"],
+)
 
 
 @app.middleware("http")
@@ -118,7 +125,10 @@ def previews():
 
 
 def render(**context):
-    return HTMLResponse(templates.get_template("dashboard.html").render(**context))
+    name = "phone.html" if phone_ip else "dashboard.html"
+    return HTMLResponse(
+        templates.get_template(name).render(mobile=bool(phone_ip), **context)
+    )
 
 
 def item(c, ident):
@@ -133,7 +143,7 @@ def item(c, ident):
 
 
 @app.get("/")
-def home(track: str = "", message: str = ""):
+def home(track: str = "", message: str = "", view: str = "today"):
     with db() as c:
         profiles = c.execute("SELECT * FROM profiles ORDER BY track").fetchall()
         rows = c.execute(
@@ -151,6 +161,9 @@ def home(track: str = "", message: str = ""):
         )
         row["notice"] = live
     return render(
+        view=view
+        if view in {"today", "browse", "packets", "add", "profile"}
+        else "today",
         previews=previews(),
         rows=rows,
         profiles=profiles,
