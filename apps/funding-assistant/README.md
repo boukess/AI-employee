@@ -2,9 +2,23 @@
 
 Single-owner FastAPI dashboard with PostgreSQL, local text templates and one in-process daily job. No external AI, SaaS account or API key. Only the owner handles applications.
 
-## Start on Linux
+## Arch Linux quick start
 
-Install Docker Engine with Compose v2 and OpenSSL. From a checkout of this branch run the following.
+Use an up-to-date Arch Linux x86_64 server with systemd, Git and sudo access. If updates are due, complete a full system upgrade with `sudo pacman -Syu` and reboot if needed before installing Docker. Avoid partial upgrades. Run the launcher as the owner from a trusted checkout.
+
+```sh
+cd apps/funding-assistant
+ip -4 -brief address
+./arch.sh 192.168.1.42
+```
+
+Replace the example IP with the **server's own private LAN or VPN IPv4 address**. For local access only, use `./arch.sh` without an IP. The launcher checks for `docker`, `docker-compose`, `docker-buildx`, `iproute2` and `openssl`, asks pacman to install missing dependencies, and enables and starts the system Docker service. Docker restarts the containers after reboot. The launcher uses the local system daemon with sudo when needed and leaves group membership unchanged. The owner keeps control of the generated password file and phone certificates. The app runtime and database stay in containers.
+
+For phone access follow the [certificate and login steps](#separate-phone-site-on-your-server-ip) below starting at step 3. Only transfer the public certificate. Run `./arch.sh stop` to stop just the phone service. Use `sudo docker compose ps` to inspect the desktop stack when Docker needs sudo. Reuse the same Arch command for updates.
+
+## Start on other Linux distributions
+
+Install Docker Engine with the Docker Compose plugin, Buildx and OpenSSL. From a checkout of this branch run the following.
 
 ```sh
 cd apps/funding-assistant
@@ -42,6 +56,12 @@ Run one web instance and one worker. The scheduler checks for a missing UTC day 
 ## Tests
 
 With the stack running, execute `docker compose exec -T web python -m unittest -v`. Tests use fake applicants, mocked public feeds and disposable PostgreSQL schemas. They cover duplicates, missing facts, time zones and clock changes, scheduled reminders, access controls, drafting, approval, export, stale updates and the manual-only boundary.
+
+To check the Arch launcher from any Docker host, run the following command in the app directory. It streams only the scripts into an isolated Arch container. Real OpenSSL and iproute2 run there with stand-ins for pacman, systemctl, sudo and Docker. The container has no Docker socket or network access.
+
+```sh
+tar -cf - arch.sh setup.sh compose.sh phone.sh test-arch.sh | docker run --rm --network none --user 1000 -i archlinux:base bash -ec 'cd /tmp; tar -xf -; ./test-arch.sh'
+```
 
 ## Separate phone site on your server IP
 

@@ -5,7 +5,7 @@ description: Guide a single owner through local grant and scholarship discovery,
 
 # Funding Assistant
 
-Use [the local app guide](../../apps/funding-assistant/README.md) for setup and source formats. Keep one Compose stack and let its daily job handle updates. Do not add another schedule.
+Use [the local app guide](../../apps/funding-assistant/README.md) for setup and source formats. On Arch Linux, use `./arch.sh` for local setup or pass the server’s assigned private IPv4 address for the HTTPS phone site. Only the owner installs the public certificate on their phone. Keep one Compose stack and let its daily job handle updates. Do not add another schedule.
 
 1. Check service health with `docker compose ps` from the app directory. Never print the environment, inspect credentials, dump records, or send profile or draft material to a model. The owner signs in locally and enters private facts directly. Do not ask for records in chat.
 2. Identify the track. Separate business location, individual residence and student residency. Never infer a state, citizenship, student status or county from another track. Enable scholarships only on request.

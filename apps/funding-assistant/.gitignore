@@ -14,3 +14,6 @@
 
 !phone.sh
 !phone.yaml
+!arch.sh
+!compose.sh
+!test-arch.sh

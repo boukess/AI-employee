@@ -7,7 +7,7 @@ if [ "$#" != 1 ]; then
   exit 2
 fi
 phone_compose() {
-  docker compose -f compose.yaml -f phone.yaml "$@"
+  ./compose.sh -f compose.yaml -f phone.yaml "$@"
 }
 if [ "$1" = stop ]; then
   export PHONE_IP=127.0.0.1
