@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run setup.sh}
+      POSTGRES_DB: funding
+    command: ["postgres", "-c", "log_min_error_statement=panic", "-c", "log_statement=none"]
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "funding"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8731:3000"
+    environment:
+      PGPASSWORD: ${DB_PASSWORD:?Run setup.sh}
+      PGHOST: db
+      PGUSER: postgres
+      PGDATABASE: funding
+      APP_PASSWORD: ${APP_PASSWORD:?Run setup.sh}
+      FEEDS: ${FEEDS:-on}
+    read_only: true
+    tmpfs:
+      - /tmp
+volumes:
+  data:
