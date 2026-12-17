@@ -22,6 +22,12 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
 .slate span{font:600 clamp(1.25rem,3vw,2.4rem) "Archivo",sans-serif;letter-spacing:.32em;padding-left:.32em;text-shadow:0 0 32px #b8befa}
 @media(min-width:901px) and (min-height:670px){.panel:first-child{position:sticky;top:16px}}
 @media(max-width:480px){nav{gap:10px}.back{font-size:.8rem}.brand{font-size:.88rem}.player-tab{font-size:.88rem}}
+
+#filter{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px;margin:0 0 12px}
+#info{white-space:pre-line;overflow-wrap:anywhere}
+#refresh{font:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;border:1px solid var(--line);padding:8px 13px;color:var(--ink);background:#1b2031;margin-right:8px}
+#refresh:hover{border-color:var(--accent)}
+#server{font-size:.8rem;color:var(--muted);letter-spacing:.05em}
 </style></head><body>
 <header><nav class="wrap"><a class="brand" href="https://frbouke.com/">BOUKE</a><span class="player-tab" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Player</span><a class="back" href="https://frbouke.com/">Back to FRBOUKE</a></nav></header>
 <main>
@@ -29,17 +35,16 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
 <div class="wrap layout"><section class="panel" aria-label="Video player"><h2 id="now">Choose a clip</h2>
 <div class="slate" id="standby" aria-hidden="true"><span>BOUKE</span></div>
 <video id="player" hidden controls playsinline preload="none" aria-labelledby="now"></video>
+<p id="info" hidden></p>
 <p class="muted" id="status" role="status">Checking which clips are available…</p>
+<button id="refresh" type="button" hidden>Check again</button>
 <a id="direct" class="direct" hidden>Open original MOV</a></section>
-<section class="panel" aria-labelledby="clips"><h2 id="clips">The collection</h2><ul><li><a class="clip" data-video="IMG_0351.MOV" href="https://boukeos.duckdns.org/IMG_0351.MOV"><small>CLIP 01</small><strong>IMG_0351.MOV</strong><span class="state">Untested</span></a></li>
-<li><a class="clip" data-video="IMG_0354.MOV" href="https://boukeos.duckdns.org/IMG_0354.MOV"><small>CLIP 02</small><strong>IMG_0354.MOV</strong><span class="state">Untested</span></a></li>
-<li><a class="clip" data-video="IMG_0355.MOV" href="https://boukeos.duckdns.org/IMG_0355.MOV"><small>CLIP 03</small><strong>IMG_0355.MOV</strong><span class="state">Untested</span></a></li>
-<li><a class="clip" data-video="IMG_0357.MOV" href="https://boukeos.duckdns.org/IMG_0357.MOV"><small>CLIP 04</small><strong>IMG_0357.MOV</strong><span class="state">Untested</span></a></li>
-<li><a class="clip" data-video="IMG_0358.MOV" href="https://boukeos.duckdns.org/IMG_0358.MOV"><small>CLIP 05</small><strong>IMG_0358.MOV</strong><span class="state">Untested</span></a></li>
-<li><a class="clip" data-video="IMG_0361.MOV" href="https://boukeos.duckdns.org/IMG_0361.MOV"><small>CLIP 06</small><strong>IMG_0361.MOV</strong><span class="state">Untested</span></a></li>
-<li><a class="clip" data-video="IMG_0364.MOV" href="https://boukeos.duckdns.org/IMG_0364.MOV"><small>CLIP 07</small><strong>IMG_0364.MOV</strong><span class="state">Untested</span></a></li>
-<li><a class="clip" data-video="IMG_0365.MOV" href="https://boukeos.duckdns.org/IMG_0365.MOV"><small>CLIP 08</small><strong>IMG_0365.MOV</strong><span class="state">Untested</span></a></li>
-<li><a class="clip" data-video="IMG_0366.MOV" href="https://boukeos.duckdns.org/IMG_0366.MOV"><small>CLIP 09</small><strong>IMG_0366.MOV</strong><span class="state">Untested</span></a></li></ul></section></div>
+<section class="panel" aria-labelledby="clips"><h2 id="clips">The collection</h2>
+<p id="server" role="status">Checking Windows server…</p>
+<select id="filter" aria-label="Collection" hidden></select>
+<ul id="library"></ul>
+<noscript>Turn on JavaScript to load the video catalog.</noscript>
+</section></div>
 </main>
 <script>
 (() => {
@@ -47,7 +52,13 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
   const status = document.getElementById('status');
   const title = document.getElementById('now');
   const direct = document.getElementById('direct');
-  const links = [...document.querySelectorAll('[data-video]')];
+  const library = document.getElementById('library');
+  const server = document.getElementById('server');
+  const filter = document.getElementById('filter');
+  const info = document.getElementById('info');
+  const refresh = document.getElementById('refresh');
+  const links = [];
+  const allowed = new Set(["IMG_0351.MOV", "IMG_0354.MOV", "IMG_0355.MOV", "IMG_0357.MOV", "IMG_0358.MOV", "IMG_0361.MOV", "IMG_0364.MOV", "IMG_0365.MOV", "IMG_0366.MOV"]);
   let current;
   let timer;
   let attempt = 0;
@@ -55,35 +66,97 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
   // The Windows copy can be tested locally before pointing the public domain at it.
   const local = ['127.0.0.1', 'localhost'].includes(location.hostname) && location.port === '8779';
   const origin = local ? location.origin : 'https://boukeos.duckdns.org';
-  links.forEach(link => { link.href = origin + '/' + link.dataset.video; });
-  async function checkLibrary() {
+  async function readJSON(url, headers = {}) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
+    const timeout = setTimeout(() => controller.abort(), 7000);
     try {
-      const response = await fetch(origin + '/availability.json', {
-        cache: 'no-store', credentials: 'omit', signal: controller.signal
-      });
+      const response = await fetch(url, { cache: 'no-store', credentials: 'omit',
+        headers, signal: controller.signal, redirect: 'error' });
       if (!response.ok) throw new Error();
-      const available = await response.json();
-      if (!Array.isArray(available)) throw new Error();
-      let count = 0;
-      for (const link of links) {
-        const present = available.includes(link.dataset.video);
-        if (present) count++;
-        if (link === current) continue;
-        link.querySelector('.state').textContent = present ? 'Listed' : 'Unavailable';
-        if (!present) {
-          link.removeAttribute('href');
-          link.setAttribute('aria-disabled', 'true');
-        }
-      }
-      if (!current) status.textContent = count + ' of ' + links.length + ' clips listed by BoukeOS. MOV support depends on your browser.';
-    } catch {
-      if (!current) status.textContent = 'Could not confirm availability. Select a clip to try it directly.';
+      return await response.json();
     } finally {
       clearTimeout(timeout);
     }
   }
+
+  async function catalog() {
+    const config = await readJSON('/video-catalog.json');
+    if (!config.supabase) return config.clips;
+    const {ref, publishableKey} = config.supabase;
+    if (!/^[a-z0-9]{20}$/.test(ref) || !/^sb_publishable_[\w-]+$/.test(publishableKey)) throw new Error();
+    // An enabled cloud catalog is authoritative. Never reveal hidden rows on errors.
+    return readJSON('https://' + ref + '.supabase.co/rest/v1/bouke_videos' +
+      '?select=filename,title,description,collection,sort_order&order=sort_order.asc,filename.asc',
+      {apikey: publishableKey});
+  }
+
+  function showClips(rows, filenames) {
+    const collections = new Set();
+    const seen = new Set();
+    for (const row of rows) {
+      const name = row.filename;
+      if (!allowed.has(name) || seen.has(name)) continue;
+      seen.add(name);
+      const link = document.createElement('a');
+      link.className = 'clip';
+      link.dataset.video = name;
+      link.dataset.description = row.description || '';
+      link.dataset.collection = row.collection || '';
+      if (row.collection) collections.add(row.collection);
+      const number = document.createElement('small');
+      number.textContent = row.collection || 'CLIP ' + String(links.length + 1).padStart(2,'0');
+      const label = document.createElement('strong');
+      label.textContent = row.title || name;
+      const state = document.createElement('span');
+      state.className = 'state';
+      const present = filenames && filenames.includes(name);
+      state.textContent = present ? 'Listed' : filenames ? 'Unavailable' : 'Unverified';
+      link.append(number, label, state);
+      if (present) {
+        link.href = origin + '/' + name;
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          choose(link);
+        });
+      } else {
+        link.setAttribute('aria-disabled', 'true');
+      }
+      const item = document.createElement('li');
+      item.append(link);
+      library.append(item);
+      links.push(link);
+    }
+    if (collections.size) {
+      filter.add(new Option('All clips', ''));
+      for (const group of collections) filter.add(new Option(group, group));
+      filter.hidden = false;
+      filter.onchange = () => links.forEach(link => {
+        link.parentElement.hidden = !!filter.value && filter.value !== link.dataset.collection;
+      });
+    }
+  }
+
+  async function checkLibrary() {
+    const availability = readJSON(origin + '/availability.json').catch(() => null);
+    try {
+      const rows = await catalog();
+      if (!Array.isArray(rows)) throw new Error();
+      const files = await availability;
+      const online = Array.isArray(files);
+      showClips(rows, online ? files : null);
+      const count = links.filter(link => link.hasAttribute('href')).length;
+      server.textContent = online ? 'Server reached · ' + count + ' of ' + links.length + ' listed' : 'Server unreachable';
+      status.textContent = !online ? 'The catalog is online. Playback needs the Windows server. Check again when it is running.' :
+        count ? 'Choose a listed clip to start playback. MOV support depends on your browser.' : 'No clips are available for playback yet.';
+      refresh.hidden = online && count === links.length && count > 0;
+    } catch {
+      server.textContent = 'Catalog unavailable';
+      status.textContent = 'Could not load the video catalog. Try again shortly.';
+      refresh.hidden = false;
+    }
+  }
+  refresh.addEventListener('click', () => location.reload());
   checkLibrary();
 
   function report(label, message) {
@@ -102,7 +175,9 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     player.pause();
     links.forEach(item => item.removeAttribute('aria-current'));
     link.setAttribute('aria-current','true');
-    title.textContent = filename;
+    title.textContent = link.querySelector('strong').textContent;
+    info.textContent = [title.textContent === filename ? '' : filename, link.dataset.description].filter(Boolean).join('\n');
+    info.hidden = !info.textContent;
     direct.href = link.href;
     direct.hidden = false;
     report('Loading', 'Loading ' + filename + '…');
@@ -118,12 +193,6 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
       if (attempt === id && !player.error) report('Press play', 'Press play to start the video.');
     }
   }
-  links.forEach(link => link.addEventListener('click', event => {
-    if (!link.hasAttribute('href')) return;
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    choose(link);
-  }));
   player.addEventListener('playing', () => {
     if (current && player.currentSrc === current.href && !player.paused) {
       report('Started', 'Playback started in this browser.');
