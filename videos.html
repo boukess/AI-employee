@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Video gallery | BOUKE</title>
+<title>Player | FRBOUKE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -10,13 +10,26 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
 .hero{padding:clamp(3rem,8vw,6rem) 0 2.5rem;background:radial-gradient(ellipse at 73% 110%,rgba(143,180,255,.26),transparent 67%)}
 .kicker,small{color:var(--muted);letter-spacing:.15em;font-weight:600;font-size:.75rem}h1,h2{font-family:"Archivo",system-ui,sans-serif;line-height:1.1}h1{margin:.4rem 0;font-size:clamp(2.4rem,8vw,5rem);font-weight:300;text-transform:uppercase}h2{font-size:1.15rem;overflow-wrap:anywhere}.muted{color:var(--muted)}
 .layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(255px,1fr);align-items:start;gap:20px;padding-block:26px 56px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.panel h2{margin:.1rem 0 .8rem}video{display:block;width:100%;background:#000;border-radius:10px;max-height:70vh;aspect-ratio:16/9;object-fit:contain}ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.clip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;overflow-wrap:anywhere}.state{font-size:.78rem;color:var(--muted)}.clip small{grid-column:1/-1}.clip:hover,.clip[aria-current]{border-color:var(--accent);background:#171a24}.direct{display:inline-block;color:var(--accent)}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
+.player-tab{display:flex;align-items:center;gap:7px;color:var(--accent);font-weight:600}
+.player-tab svg{width:14px;fill:currentColor}
+.brand{margin-right:auto}
+.clip[aria-disabled=true]{opacity:.68;cursor:default}
+.clip[aria-disabled=true]:hover{background:transparent;border-color:var(--line)}
+.state{font-variant-numeric:tabular-nums}
+.slate{aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 100%,#8c94db 0,#404d84 22%,#171f3e 51%,#060811 86%);isolation:isolate}
+.slate:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ccdfff 0.8px,transparent 1.5px),radial-gradient(#7888be 0.6px,transparent 1px),radial-gradient(white 0.6px,transparent 1.4px);background-size:113px 79px,79px 97px,161px 121px;transform:rotate(-12deg) scale(1.3);z-index:-2}
+.slate:after{content:"";position:absolute;top:73%;width:133%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#263257,#080a14 10%);border-top:1px solid #ceecff;box-shadow:0 -3px 24px #8498ee;z-index:-1}
+.slate span{font:600 clamp(1.25rem,3vw,2.4rem) "Archivo",sans-serif;letter-spacing:.32em;padding-left:.32em;text-shadow:0 0 32px #b8befa}
+@media(min-width:901px) and (min-height:670px){.panel:first-child{position:sticky;top:16px}}
+@media(max-width:480px){nav{gap:10px}.back{font-size:.8rem}.brand{font-size:.88rem}.player-tab{font-size:.88rem}}
 </style></head><body>
-<header><nav class="wrap"><a class="brand" href="https://frbouke.com/">BOUKE</a><a class="back" href="https://frbouke.com/">Back to FRBOUKE</a></nav></header>
+<header><nav class="wrap"><a class="brand" href="https://frbouke.com/">BOUKE</a><span class="player-tab" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Player</span><a class="back" href="https://frbouke.com/">Back to FRBOUKE</a></nav></header>
 <main>
-<section class="hero"><div class="wrap"><span class="kicker">BOUKEOS · VIDEO LIBRARY</span><h1>Every frame.</h1><p class="muted">The original MOVs, in one place.</p></div></section>
+<section class="hero"><div class="wrap"><span class="kicker">BOUKEOS · VIDEO LIBRARY</span><h1>Every frame.</h1><p class="muted">Original MOVs from BoukeOS. Select a clip to play.</p></div></section>
 <div class="wrap layout"><section class="panel" aria-label="Video player"><h2 id="now">Choose a clip</h2>
-<video id="player" controls playsinline preload="none" aria-labelledby="now"></video>
-<p class="muted" id="status" role="status">Select a clip to try playback. Availability and MOV support can vary.</p>
+<div class="slate" id="standby" aria-hidden="true"><span>BOUKE</span></div>
+<video id="player" hidden controls playsinline preload="none" aria-labelledby="now"></video>
+<p class="muted" id="status" role="status">Checking which clips are available…</p>
 <a id="direct" class="direct" hidden>Open original MOV</a></section>
 <section class="panel" aria-labelledby="clips"><h2 id="clips">The collection</h2><ul><li><a class="clip" data-video="IMG_0351.MOV" href="https://boukeos.duckdns.org/IMG_0351.MOV"><small>CLIP 01</small><strong>IMG_0351.MOV</strong><span class="state">Untested</span></a></li>
 <li><a class="clip" data-video="IMG_0354.MOV" href="https://boukeos.duckdns.org/IMG_0354.MOV"><small>CLIP 02</small><strong>IMG_0354.MOV</strong><span class="state">Untested</span></a></li>
@@ -38,6 +51,40 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
   let current;
   let timer;
   let attempt = 0;
+
+  // The Windows copy can be tested locally before pointing the public domain at it.
+  const local = ['127.0.0.1', 'localhost'].includes(location.hostname) && location.port === '8779';
+  const origin = local ? location.origin : 'https://boukeos.duckdns.org';
+  links.forEach(link => { link.href = origin + '/' + link.dataset.video; });
+  async function checkLibrary() {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(origin + '/availability.json', {
+        cache: 'no-store', credentials: 'omit', signal: controller.signal
+      });
+      if (!response.ok) throw new Error();
+      const available = await response.json();
+      if (!Array.isArray(available)) throw new Error();
+      let count = 0;
+      for (const link of links) {
+        const present = available.includes(link.dataset.video);
+        if (present) count++;
+        if (link === current) continue;
+        link.querySelector('.state').textContent = present ? 'Listed' : 'Unavailable';
+        if (!present) {
+          link.removeAttribute('href');
+          link.setAttribute('aria-disabled', 'true');
+        }
+      }
+      if (!current) status.textContent = count + ' of ' + links.length + ' clips listed by BoukeOS. MOV support depends on your browser.';
+    } catch {
+      if (!current) status.textContent = 'Could not confirm availability. Select a clip to try it directly.';
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+  checkLibrary();
 
   function report(label, message) {
     clearTimeout(timer);
@@ -62,6 +109,8 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     timer = setTimeout(() => {
       report('Still waiting', 'No playback yet. Retry or check your connection.');
     }, 15000);
+    document.getElementById('standby').hidden = true;
+    player.hidden = false;
     player.src = link.href;
     player.load();
     if (matchMedia('(max-width: 700px)').matches) title.scrollIntoView({block:'center'});
@@ -70,6 +119,7 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     }
   }
   links.forEach(link => link.addEventListener('click', event => {
+    if (!link.hasAttribute('href')) return;
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     choose(link);
