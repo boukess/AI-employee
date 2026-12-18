@@ -96,22 +96,27 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     return windowsStems.has(stem) ? stem : null;
   }
   function windowsEntries(rows, files) {
-    const names = new Map();
+    const formats = new Map();
     for (const filename of files || []) {
       const stem = videoStem(filename);
-      if (stem && !names.has(stem)) names.set(stem, filename);
+      if (!stem) continue;
+      if (!formats.has(stem)) formats.set(stem, []);
+      const candidates = formats.get(stem);
+      if (!candidates.includes(filename)) candidates.push(filename);
     }
+    const rank = filename => /\.(mp4|m4v)$/i.test(filename) ? 0 : /\.webm$/i.test(filename) ? 1 : 2;
+    for (const names of formats.values()) names.sort((a,b) => rank(a) - rank(b));
     const entries = [];
     const seen = new Set();
-    for (const row of rows) {
-      const stem = videoStem(row?.filename);
-      if (!stem || seen.has(stem) || !names.has(stem)) continue;
+    function add(row, stem) {
+      const candidates = formats.get(stem);
+      if (!candidates || seen.has(stem)) return;
       seen.add(stem);
-      entries.push({...row, filename: names.get(stem)});
+      const original = candidates.find(filename => /\.mov$/i.test(filename)) || null;
+      entries.push({...row, candidates, original});
     }
-    for (const stem of addedStems) {
-      if (!seen.has(stem) && names.has(stem)) entries.push({filename:names.get(stem), title:stem});
-    }
+    for (const row of rows) add(row, videoStem(row?.filename));
+    for (const stem of addedStems) add({title:stem}, stem);
     return entries;
   }
   let current;
@@ -175,11 +180,17 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     async function worker() {
       while (next < entries.length) {
         const i = next++;
-        results[i] = await probeClip(entries[i].filename);
+        const entry = entries[i];
+        for (const filename of entry.candidates) {
+          if (await probeClip(filename)) {
+            results[i] = {...entry, filename};
+            break;
+          }
+        }
       }
     }
     await Promise.all(Array.from({length: Math.min(4, entries.length)}, worker));
-    return entries.filter((_, i) => results[i]);
+    return results.filter(Boolean);
   }
 
   function showClips(rows) {
@@ -192,6 +203,7 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
       const link = document.createElement('a');
       link.className = 'clip';
       link.dataset.video = name;
+      if (row.original) link.dataset.original = row.original;
       link.dataset.description = row.description || '';
       link.dataset.collection = row.collection || '';
       if (row.collection) collections.add(row.collection);
@@ -272,7 +284,8 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     title.textContent = link.querySelector('strong').textContent;
     info.textContent = [title.textContent === filename ? '' : filename, link.dataset.description].filter(Boolean).join('\n');
     info.hidden = !info.textContent;
-    direct.href = link.href;
+    direct.href = link.dataset.original ? origin + '/' + encodeURIComponent(link.dataset.original) : link.href;
+    direct.textContent = link.dataset.original ? 'Open original video' : 'Open video file';
     direct.hidden = false;
     report('Loading', 'Loading ' + filename + '…');
     timer = setTimeout(() => {
