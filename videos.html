@@ -27,6 +27,11 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
 #info{white-space:pre-line;overflow-wrap:anywhere}
 #refresh{font:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;border:1px solid var(--line);padding:8px 13px;color:var(--ink);background:#1b2031;margin-right:8px}
 #refresh:hover{border-color:var(--accent)}
+.seek-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px}
+.seek-controls button{font:inherit;font-size:.9rem;min-height:44px;min-width:84px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:#1b2031;cursor:pointer}
+.seek-controls button:not(:disabled):hover{border-color:var(--accent)}
+.seek-controls button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.seek-controls button:disabled{opacity:.5;cursor:default}
 #server{font-size:.8rem;color:var(--muted);letter-spacing:.05em}
 </style></head><body>
 <header><nav class="wrap"><a class="brand" href="https://frbouke.com/">BOUKE</a><span class="player-tab" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Player</span><a class="back" href="https://frbouke.com/">Back to FRBOUKE</a></nav></header>
@@ -35,6 +40,10 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
 <div class="wrap layout"><section class="panel" aria-label="Video player"><h2 id="now">Choose a clip</h2>
 <div class="slate" id="standby" aria-hidden="true"><span>BOUKE</span></div>
 <video id="player" hidden controls playsinline preload="none" aria-labelledby="now"></video>
+<div id="seek-controls" class="seek-controls" role="group" aria-label="Playback shortcuts" hidden>
+  <button id="seek-back" type="button" aria-label="Back 10 seconds" disabled>−10 sec</button>
+  <button id="seek-forward" type="button" aria-label="Forward 10 seconds" disabled>+10 sec</button>
+</div>
 <p id="info" hidden></p>
 <p class="muted" id="status" role="status">Checking which clips are available…</p>
 <button id="refresh" type="button" hidden>Check again</button>
@@ -57,6 +66,25 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
   const filter = document.getElementById('filter');
   const info = document.getElementById('info');
   const refresh = document.getElementById('refresh');
+  const seekControls = document.getElementById('seek-controls');
+  const seekBack = document.getElementById('seek-back');
+  const seekForward = document.getElementById('seek-forward');
+  function canSeek() {
+    return !player.hidden && !player.error && Number.isFinite(player.duration) && player.duration > 0 && player.readyState >= 1;
+  }
+  function updateSeekControls() {
+    seekControls.hidden = player.hidden;
+    seekBack.disabled = seekForward.disabled = !canSeek();
+  }
+  function skipBy(seconds) {
+    if (!canSeek()) return;
+    player.currentTime = Math.min(player.duration, Math.max(0, player.currentTime + seconds));
+  }
+  seekBack.addEventListener('click', () => skipBy(-10));
+  seekForward.addEventListener('click', () => skipBy(10));
+  for (const event of ['loadstart', 'loadedmetadata', 'durationchange', 'emptied', 'error']) {
+    player.addEventListener(event, updateSeekControls);
+  }
   const links = [];
   const windowsStems = new Set(['IMG_0351','IMG_0352','IMG_0357','IMG_0358','IMG_0361','IMG_0364','IMG_0366','IMG_8092']);
   const addedStems = ['IMG_0352', 'IMG_8092'];
@@ -254,6 +282,7 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     player.hidden = false;
     player.src = link.href;
     player.load();
+    updateSeekControls();
     if (matchMedia('(max-width: 700px)').matches) title.scrollIntoView({block:'center'});
     try { await player.play(); } catch {
       if (attempt === id && !player.error) report('Press play', 'Press play to start the video.');
