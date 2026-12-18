@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 import engine as e
 import materials as m
+import screening
 
 HOSTS={"lever":{"jobs.lever.co"},"greenhouse":{"boards.greenhouse.io","job-boards.greenhouse.io"},"ashby":{"jobs.ashbyhq.com"}}
 RECEIPT=re.compile(r"thank you for applying|thanks for applying|your application (?:has been|was) (?:successfully )?(?:submitted|received)|application submitted successfully|we.ve received your application",re.I)
@@ -49,6 +50,7 @@ def fill(page,j,p,path):
             field.fill(value,timeout=3000)
             field.press("Tab",timeout=2000)
             total+=1
+    total+=screening.fill(page,p.get("preferences",{}),lambda:check_page(page,j))
     resume=page.locator("input[type=file]#resume,input[type=file][name=resume],input[type=file]#_systemfield_resume")
     if resume.count()!=1: return f"{total} fields filled. Attach your PDF manually."
     check_page(page,j)

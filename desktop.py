@@ -170,6 +170,24 @@ class Profile(QDialog):
         f.addRow(line(button("Use my PDF",self.choose),button("Use tailored PDF",self.restore),None))
         f.addRow(label("An imported PDF is attached unchanged. Matching uses recognized skills from the file. Keep contact details and work history current for form filling and letters.","sub",True))
         tabs.addTab(basics,"Application")
+        screening=QWidget()
+        sf=QFormLayout(screening)
+        prefs=self.p.get("preferences",{})
+        self.answers={}
+        for key,title in [("pronouns","Pronouns"),("gender","Gender"),("veteran","US veteran"),("authorized_us","US work authorization"),("requires_sponsorship","Visa sponsorship needed")]:
+            val=prefs.get(key)
+            if key in ("pronouns","gender"):
+                widget=QLineEdit(val or "")
+            else:
+                widget=combo(["Leave blank","Yes","No"])
+                widget.setCurrentIndex(1 if val is True else 2 if val is False else 0)
+            self.answers[key]=widget
+            sf.addRow(title,widget)
+        sf.addRow(label("Required demographic questions only. Optional disclosures stay blank. Review screening answers before submitting.","sub",True))
+        sf.addRow(label("Teach CareerDesk additional questions. Enter one question = answer per line. Use only answers that apply to every employer. Never enter passwords or identification numbers.","sub",True))
+        self.examples=QPlainTextEdit("\n".join(f"{q} = {a}" for q,a in prefs.get("screening_examples",{}).items()))
+        sf.addRow(self.examples)
+        tabs.addTab(screening,"Screening")
         filters=QWidget()
         f=QFormLayout(filters)
         f.setVerticalSpacing(18)
@@ -217,6 +235,16 @@ class Profile(QDialog):
         def csv(field): return [x.strip() for x in field.toPlainText().split(",") if x.strip()]
         try:
             p=self.p
+            prefs=p.setdefault("preferences",{})
+            for key,widget in self.answers.items():
+                prefs[key]=widget.text().strip() if isinstance(widget,QLineEdit) else [None,True,False][widget.currentIndex()]
+            examples={}
+            for row in self.examples.toPlainText().splitlines():
+                if not row.strip(): continue
+                q,sep,a=row.partition("=")
+                if not q.strip() or not a.strip(): raise ValueError("Use question = answer on each screening line.")
+                examples[q.strip()]=a.strip()
+            prefs["screening_examples"]=examples
             for k,field in self.fields.items():
                 if k in p["personal_information"]: p["personal_information"][k]=field.text().strip()
                 else: p[k]=csv(field)
