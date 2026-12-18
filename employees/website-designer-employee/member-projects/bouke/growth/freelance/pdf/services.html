@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>BOUKE LLC: Services and Pricing</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  @page { size: Letter; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; color: #f5f5f5; background: #0a0a0a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 8.5in; height: 11in; padding: 0.7in 0.7in 0.6in; position: relative; overflow: hidden; page-break-after: always; background: radial-gradient(900px 600px at 90% 0%, #2a2340 0%, #0a0a0a 60%); }
+  .page:last-child { page-break-after: auto; }
+  .brand { font-weight: 700; letter-spacing: 0.32em; font-size: 13px; }
+  .eyebrow { color: #c9b8ff; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; font-size: 11px; margin: 0 0 10px; }
+  h1 { font-size: 46px; line-height: 1.05; margin: 0 0 18px; letter-spacing: -0.01em; }
+  h2 { font-size: 30px; margin: 0 0 8px; }
+  h3 { font-size: 17px; margin: 0 0 4px; }
+  p { color: #c4c4c4; line-height: 1.55; font-size: 13.5px; margin: 0 0 12px; }
+  .lede { font-size: 16px; color: #d6d6d6; max-width: 5.6in; }
+  .foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.4in; display: flex; justify-content: space-between; font-size: 10.5px; color: #8a8a96; border-top: 1px solid #2a2a2a; padding-top: 10px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+  .card { background: rgba(255,255,255,0.045); border: 1px solid #2f2f38; border-radius: 16px; padding: 20px 16px; }
+  .card.feat { border-color: #8f7ad8; background: rgba(143,122,216,0.10); }
+  .tag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #0a0a0a; background: #c9b8ff; border-radius: 999px; padding: 3px 9px; margin-bottom: 10px; }
+  .tier { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #9a9aa6; font-weight: 600; }
+  .price { font-size: 34px; font-weight: 700; margin: 6px 0 2px; color: #fff; }
+  .term { font-size: 11.5px; color: #9a9aa6; margin-bottom: 12px; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { font-size: 13.5px; color: #d0d0d0; line-height: 1.5; padding: 9px 0 9px 16px; border-top: 1px solid #26262d; position: relative; }
+  li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 6px; height: 6px; border-radius: 50%; background: #c9b8ff; }
+  .best { font-size: 12.5px; color: #b9b9c4; margin-top: 10px; font-style: italic; }
+  .num { color: #c9b8ff; font-weight: 700; font-size: 13px; }
+  .summary td, .summary th { padding: 11px 10px; border-bottom: 1px solid #2a2a2a; font-size: 13px; text-align: left; }
+  .summary th { color: #9a9aa6; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .summary td.p { font-weight: 700; color: #fff; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+  .cover-mark { position: absolute; right: -0.4in; bottom: 1.2in; font-size: 180px; font-weight: 700; color: rgba(255,255,255,0.04); letter-spacing: 0.1em; }
+  .contact { margin-top: 30px; font-size: 14px; color: #e6e6e6; line-height: 1.8; }
+  .contact b { color: #c9b8ff; font-weight: 600; display: inline-block; width: 90px; }
+  .note { font-size: 11.5px; color: #8a8a96; margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<section class="page">
+  <div class="brand">BOUKE</div>
+  <div style="margin-top: 2.2in;">
+    <p class="eyebrow">Services and pricing · 2026</p>
+    <h1>Built for your business,<br />not pulled off a shelf.</h1>
+    <p class="lede">Websites, marketing and content, custom programs that save your team time, and systems that capture every lead and follow up for you. Each package is tailored to your company after a short consultation.</p>
+    <div class="contact">
+      <div><b>Web</b>frbouke.com/hire</div>
+      <div><b>Email</b>boukeorg@gmail.com</div>
+      <div><b>Company</b>BOUKE LLC</div>
+    </div>
+  </div>
+  <div class="cover-mark">BOUKE</div>
+  <div class="foot"><span>BOUKE LLC</span><span>Prices valid through 2026 · Quotes valid 30 days</span></div>
+</section>
+
+<!-- How it works + summary -->
+<section class="page">
+  <p class="eyebrow">How it works</p>
+  <h2>Every project starts with a consultation</h2>
+  <p class="lede">A 45 minute video call for $49. We look at how your business runs, where time and customers slip away, and which package fits. Within two business days you receive a written plan and a fixed quote. The $49 is credited to your first invoice.</p>
+  <div class="steps">
+    <div class="card"><span class="num">01</span><h3>Consult</h3><p>Tell me what you sell, who buys it, and what is slowing you down.</p></div>
+    <div class="card"><span class="num">02</span><h3>Plan and quote</h3><p>A written plan: scope, timeline, fixed price. No surprise invoices.</p></div>
+    <div class="card"><span class="num">03</span><h3>Build and hand over</h3><p>Weekly progress updates. You own everything when it is paid.</p></div>
+  </div>
+
+  <p class="eyebrow" style="margin-top: 34px;">At a glance</p>
+  <table class="summary">
+    <tr><th>Service</th><th>Starter</th><th>Growth</th><th>Premium</th></tr>
+    <tr><td>Websites and front end</td><td class="p">$2,000</td><td class="p">$5,000</td><td class="p">$10,000</td></tr>
+    <tr><td>Marketing and content (3 months)</td><td class="p">$2,000</td><td class="p">$5,000</td><td class="p">$10,000</td></tr>
+    <tr><td>Custom programs that save time</td><td class="p">$2,000</td><td class="p">$5,000</td><td class="p">$10,000</td></tr>
+    <tr><td>Lead capture and follow up</td><td class="p">$2,000</td><td class="p">$5,000</td><td class="p">$10,000</td></tr>
+  </table>
+  <p class="note">Package prices are starting points. The final fixed quote depends on your business and is agreed before any work starts. Two or more packages together are quoted at about 10 percent off.</p>
+  <div class="foot"><span>BOUKE LLC · frbouke.com/hire</span><span>2</span></div>
+</section>
+
+<!-- Websites -->
+<section class="page">
+  <p class="eyebrow">Service 01</p>
+  <h2>Websites and front end</h2>
+  <p class="lede">Fast, mobile first websites that look like your brand and make it easy for customers to buy, book or call.</p>
+  <div class="grid3">
+    <div class="card">
+      <div class="tier">Starter</div><div class="price">$2,000</div><div class="term">Delivered in about 2 weeks</div>
+      <ul>
+        <li>Up to 5 pages</li><li>Mobile first custom design</li><li>Contact or booking form</li><li>Basic SEO: titles, descriptions, sitemap</li><li>Hosting and domain setup</li><li>One revision round per page</li>
+      </ul>
+      <div class="best">Best for: a new business or a site that needs a clean restart.</div>
+    </div>
+    <div class="card feat">
+      <span class="tag">Most chosen</span>
+      <div class="tier">Growth</div><div class="price">$5,000</div><div class="term">Delivered in about 4 weeks</div>
+      <ul>
+        <li>Up to 12 pages</li><li>Everything in Starter</li><li>Online booking or quote requests</li><li>Editor so you can update text and photos</li><li>Full on page SEO and Google Business setup</li><li>Speed and accessibility tuning</li><li>30 days of support after launch</li>
+      </ul>
+      <div class="best">Best for: established businesses that want the site to bring in work.</div>
+    </div>
+    <div class="card">
+      <div class="tier">Premium</div><div class="price">$10,000</div><div class="term">Delivered in about 6 to 8 weeks</div>
+      <ul>
+        <li>Online store or web app front end</li><li>Everything in Growth</li><li>Payments: Stripe or Shopify</li><li>Integrations with your tools (CRM, email, inventory)</li><li>Customer accounts or member area</li><li>Analytics and conversion tracking</li><li>90 days of support after launch</li>
+      </ul>
+      <div class="best">Best for: selling online or a site that works like software.</div>
+    </div>
+  </div>
+  <div class="foot"><span>BOUKE LLC · frbouke.com/hire</span><span>3</span></div>
+</section>
+
+<!-- Marketing -->
+<section class="page">
+  <p class="eyebrow">Service 02</p>
+  <h2>Marketing and content</h2>
+  <p class="lede">Posts, short videos and emails planned around what your customers actually ask, written in your voice. Each package covers 3 months.</p>
+  <div class="grid3">
+    <div class="card">
+      <div class="tier">Starter</div><div class="price">$2,000</div><div class="term">3 months</div>
+      <ul>
+        <li>Content strategy and brand voice guide</li><li>12 posts a month with captions</li><li>Monthly content calendar</li><li>Two platforms</li><li>You approve everything before it posts</li>
+      </ul>
+      <div class="best">Best for: getting consistent on social without doing it yourself.</div>
+    </div>
+    <div class="card feat">
+      <span class="tag">Most chosen</span>
+      <div class="tier">Growth</div><div class="price">$5,000</div><div class="term">3 months</div>
+      <ul>
+        <li>Everything in Starter</li><li>4 edited short videos a month</li><li>Monthly email newsletter</li><li>Three platforms</li><li>Monthly performance report</li><li>Monthly strategy call</li>
+      </ul>
+      <div class="best">Best for: growing an audience and turning it into customers.</div>
+    </div>
+    <div class="card">
+      <div class="tier">Premium</div><div class="price">$10,000</div><div class="term">3 months</div>
+      <ul>
+        <li>Everything in Growth</li><li>8 short videos a month</li><li>One launch or seasonal campaign each month</li><li>Paid ads setup and management (ad spend separate)</li><li>Landing page for each campaign</li><li>Bi weekly strategy calls</li>
+      </ul>
+      <div class="best">Best for: a full marketing department without the payroll.</div>
+    </div>
+  </div>
+  <div class="foot"><span>BOUKE LLC · frbouke.com/hire</span><span>4</span></div>
+</section>
+
+<!-- Programs -->
+<section class="page">
+  <p class="eyebrow">Service 03</p>
+  <h2>Custom programs that save time</h2>
+  <p class="lede">Small tools and automations built for how your team works: no more copy and paste, double entry, or chasing spreadsheets.</p>
+  <div class="grid3">
+    <div class="card">
+      <div class="tier">Starter</div><div class="price">$2,000</div><div class="term">Delivered in about 2 weeks</div>
+      <ul>
+        <li>Workflow audit: where your hours go</li><li>Up to 3 automations</li><li>For example: orders into a spreadsheet, invoices from a form, weekly report</li><li>Short how to guide for your team</li><li>30 days of fixes</li>
+      </ul>
+      <div class="best">Best for: removing the most annoying repetitive tasks first.</div>
+    </div>
+    <div class="card feat">
+      <span class="tag">Most chosen</span>
+      <div class="tier">Growth</div><div class="price">$5,000</div><div class="term">Delivered in about 4 weeks</div>
+      <ul>
+        <li>Everything in Starter</li><li>Up to 8 connected automations</li><li>An AI employee for one role, scheduled and tailored</li><li>Simple dashboard of key numbers</li><li>Team training session</li><li>60 days of support</li>
+      </ul>
+      <div class="best">Best for: teams losing a day a week to admin work.</div>
+    </div>
+    <div class="card">
+      <div class="tier">Premium</div><div class="price">$10,000</div><div class="term">Delivered in about 6 to 10 weeks</div>
+      <ul>
+        <li>A custom internal tool or web app</li><li>Built around your exact process</li><li>User logins and permissions</li><li>Connected to your existing tools and data</li><li>Up to 3 AI employees</li><li>90 days of support and changes</li>
+      </ul>
+      <div class="best">Best for: replacing spreadsheets and paid apps that do not fit.</div>
+    </div>
+  </div>
+  <div class="foot"><span>BOUKE LLC · frbouke.com/hire</span><span>5</span></div>
+</section>
+
+<!-- Leads -->
+<section class="page">
+  <p class="eyebrow">Service 04</p>
+  <h2>Lead capture and follow up</h2>
+  <p class="lede">Every call, form and message lands in one place and gets a fast reply, with reminders so no customer falls through the cracks.</p>
+  <div class="grid3">
+    <div class="card">
+      <div class="tier">Starter</div><div class="price">$2,000</div><div class="term">Delivered in about 2 weeks</div>
+      <ul>
+        <li>Lead forms on your website</li><li>All leads in one CRM or sheet</li><li>Instant email auto reply</li><li>Alert to you for every new lead</li><li>30 days of support</li>
+      </ul>
+      <div class="best">Best for: businesses that miss leads after hours or on busy days.</div>
+    </div>
+    <div class="card feat">
+      <span class="tag">Most chosen</span>
+      <div class="tier">Growth</div><div class="price">$5,000</div><div class="term">Delivered in about 3 to 4 weeks</div>
+      <ul>
+        <li>Everything in Starter</li><li>Leads from site, social DMs and missed calls</li><li>Text and email follow up sequences</li><li>Online booking with reminders</li><li>Review requests after each job</li><li>Monthly lead report</li>
+      </ul>
+      <div class="best">Best for: turning more inquiries into booked jobs.</div>
+    </div>
+    <div class="card">
+      <div class="tier">Premium</div><div class="price">$10,000</div><div class="term">Setup plus 3 months managed</div>
+      <ul>
+        <li>Everything in Growth</li><li>Full sales pipeline with stages</li><li>Win back campaigns for past customers</li><li>AI assistant that answers common questions</li><li>3 months of management and tuning</li><li>Weekly reporting</li>
+      </ul>
+      <div class="best">Best for: businesses ready to scale sales without hiring.</div>
+    </div>
+  </div>
+  <div class="foot"><span>BOUKE LLC · frbouke.com/hire</span><span>6</span></div>
+</section>
+
+<!-- Terms -->
+<section class="page">
+  <p class="eyebrow">Terms</p>
+  <h2>Simple, fixed and fair</h2>
+  <div class="grid2">
+    <div class="card"><h3>Payment</h3><p>Packages up to $2,000: 50 percent to start, 50 percent on delivery. Packages over $2,000: 40 percent to start, 30 percent at the midpoint review, 30 percent on delivery. Pay by Stripe or PayPal link.</p></div>
+    <div class="card"><h3>Fixed quotes</h3><p>Your quote covers the agreed scope. New requests are quoted separately before any work starts, so the price never changes without your yes.</p></div>
+    <div class="card"><h3>Revisions</h3><p>One revision round per deliverable is included. Extra rounds are billed at $85 an hour, agreed in advance.</p></div>
+    <div class="card"><h3>Ownership</h3><p>When the final payment clears, you own the finished site, content and code. BOUKE may show the work in its portfolio unless you ask it not to.</p></div>
+    <div class="card"><h3>Third party costs</h3><p>Domains, hosting plans, paid apps and ad spend are paid by you directly to the provider.</p></div>
+    <div class="card"><h3>Your data</h3><p>Logins you share are used only for your project and can be revoked any time. Nothing is sent, posted or charged in your name without your approval.</p></div>
+  </div>
+  <div class="card feat" style="margin-top: 22px;">
+    <h3>Ready to start?</h3>
+    <p style="margin:0;">Book the $49 consultation at <b style="color:#fff">frbouke.com/hire</b> or email <b style="color:#fff">boukeorg@gmail.com</b>. You will get consultation times within one business day.</p>
+  </div>
+  <div class="foot"><span>BOUKE LLC · frbouke.com/hire</span><span>7</span></div>
+</section>
+
+</body>
+</html>
