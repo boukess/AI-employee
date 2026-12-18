@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player | FRBOUKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05060a;--panel:#10121a;--ink:#f3f4f8;--muted:#9aa0b4;--accent:#c4b5fd;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "DM Sans",system-ui,sans-serif}a{color:inherit}a:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.wrap{width:min(100% - 32px,1100px);margin:auto}
+header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:16px}.brand{font:700 1rem "Archivo",sans-serif;letter-spacing:.18em;text-decoration:none}.back{color:var(--muted)}
+.hero{padding:clamp(3rem,8vw,6rem) 0 2.5rem;background:radial-gradient(ellipse at 73% 110%,rgba(143,180,255,.26),transparent 67%)}
+.kicker,small{color:var(--muted);letter-spacing:.15em;font-weight:600;font-size:.75rem}h1,h2{font-family:"Archivo",system-ui,sans-serif;line-height:1.1}h1{margin:.4rem 0;font-size:clamp(2.4rem,8vw,5rem);font-weight:300;text-transform:uppercase}h2{font-size:1.15rem;overflow-wrap:anywhere}.muted{color:var(--muted)}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(255px,1fr);align-items:start;gap:20px;padding-block:26px 56px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.panel h2{margin:.1rem 0 .8rem}video{display:block;width:100%;background:#000;border-radius:10px;max-height:70vh;aspect-ratio:16/9;object-fit:contain}ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}.clip{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;overflow-wrap:anywhere}.state{font-size:.78rem;color:var(--muted)}.clip small{grid-column:1/-1}.clip:hover,.clip[aria-current]{border-color:var(--accent);background:#171a24}.direct{display:inline-block;color:var(--accent)}[hidden]{display:none!important}@media(max-width:700px){.layout{grid-template-columns:1fr}}
+.player-tab{display:flex;align-items:center;gap:7px;color:var(--accent);font-weight:600}
+.player-tab svg{width:14px;fill:currentColor}
+.brand{margin-right:auto}
+.clip[aria-disabled=true]{opacity:.68;cursor:default}
+.clip[aria-disabled=true]:hover{background:transparent;border-color:var(--line)}
+.state{font-variant-numeric:tabular-nums}
+.slate{aspect-ratio:16/9;border-radius:10px;overflow:hidden;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 100%,#8c94db 0,#404d84 22%,#171f3e 51%,#060811 86%);isolation:isolate}
+.slate:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ccdfff 0.8px,transparent 1.5px),radial-gradient(#7888be 0.6px,transparent 1px),radial-gradient(white 0.6px,transparent 1.4px);background-size:113px 79px,79px 97px,161px 121px;transform:rotate(-12deg) scale(1.3);z-index:-2}
+.slate:after{content:"";position:absolute;top:73%;width:133%;aspect-ratio:1;border-radius:50%;background:linear-gradient(#263257,#080a14 10%);border-top:1px solid #ceecff;box-shadow:0 -3px 24px #8498ee;z-index:-1}
+.slate span{font:600 clamp(1.25rem,3vw,2.4rem) "Archivo",sans-serif;letter-spacing:.32em;padding-left:.32em;text-shadow:0 0 32px #b8befa}
+@media(min-width:901px) and (min-height:670px){.panel:first-child{position:sticky;top:16px}}
+@media(max-width:480px){nav{gap:10px}.back{font-size:.8rem}.brand{font-size:.88rem}.player-tab{font-size:.88rem}}
+
+#filter{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px;margin:0 0 12px}
+#info{white-space:pre-line;overflow-wrap:anywhere}
+#refresh{font:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;border:1px solid var(--line);padding:8px 13px;color:var(--ink);background:#1b2031;margin-right:8px}
+#refresh:hover{border-color:var(--accent)}
+#server{font-size:.8rem;color:var(--muted);letter-spacing:.05em}
+</style></head><body>
+<header><nav class="wrap"><a class="brand" href="https://frbouke.com/">BOUKE</a><span class="player-tab" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Player</span><a class="back" href="https://frbouke.com/">Back to FRBOUKE</a></nav></header>
+<main>
+<section class="hero"><div class="wrap"><span class="kicker">BOUKEOS · VIDEO LIBRARY</span><h1>Every frame.</h1><p class="muted">Original MOVs from BoukeOS. Select a clip to play.</p></div></section>
+<div class="wrap layout"><section class="panel" aria-label="Video player"><h2 id="now">Choose a clip</h2>
+<div class="slate" id="standby" aria-hidden="true"><span>BOUKE</span></div>
+<video id="player" hidden controls playsinline preload="none" aria-labelledby="now"></video>
+<p id="info" hidden></p>
+<p class="muted" id="status" role="status">Checking which clips are available…</p>
+<button id="refresh" type="button" hidden>Check again</button>
+<a id="direct" class="direct" hidden>Open original MOV</a></section>
+<section class="panel" aria-labelledby="clips"><h2 id="clips">The collection</h2>
+<p id="server" role="status">Checking Windows server…</p>
+<select id="filter" aria-label="Collection" hidden></select>
+<ul id="library"></ul>
+<noscript>Turn on JavaScript to load the video catalog.</noscript>
+</section></div>
+</main>
+<script>
+(() => {
+  const player = document.getElementById('player');
+  const status = document.getElementById('status');
+  const title = document.getElementById('now');
+  const direct = document.getElementById('direct');
+  const library = document.getElementById('library');
+  const server = document.getElementById('server');
+  const filter = document.getElementById('filter');
+  const info = document.getElementById('info');
+  const refresh = document.getElementById('refresh');
+  const links = [];
+  const allowed = new Set(["IMG_0351.MOV", "IMG_0354.MOV", "IMG_0355.MOV", "IMG_0357.MOV", "IMG_0358.MOV", "IMG_0361.MOV", "IMG_0364.MOV", "IMG_0365.MOV", "IMG_0366.MOV"]);
+  let current;
+  let timer;
+  let attempt = 0;
+
+  // The Windows copy can be tested locally before pointing the public domain at it.
+  const local = ['127.0.0.1', 'localhost'].includes(location.hostname) && location.port === '8779';
+  const origin = local ? location.origin : 'https://boukeos.duckdns.org';
+  async function readJSON(url, headers = {}) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 7000);
+    try {
+      const response = await fetch(url, { cache: 'no-store', credentials: 'omit',
+        headers, signal: controller.signal, redirect: 'error' });
+      if (!response.ok) throw new Error();
+      return await response.json();
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  async function catalog() {
+    const config = await readJSON('/video-catalog.json');
+    if (!config.supabase) return config.clips;
+    const {ref, publishableKey} = config.supabase;
+    if (!/^[a-z0-9]{20}$/.test(ref) || !/^sb_publishable_[\w-]+$/.test(publishableKey)) throw new Error();
+    // An enabled cloud catalog is authoritative. Never reveal hidden rows on errors.
+    return readJSON('https://' + ref + '.supabase.co/rest/v1/bouke_videos' +
+      '?select=filename,title,description,collection,sort_order&order=sort_order.asc,filename.asc',
+      {apikey: publishableKey});
+  }
+
+  function showClips(rows, filenames) {
+    const collections = new Set();
+    const seen = new Set();
+    for (const row of rows) {
+      const name = row.filename;
+      if (!allowed.has(name) || seen.has(name)) continue;
+      seen.add(name);
+      const link = document.createElement('a');
+      link.className = 'clip';
+      link.dataset.video = name;
+      link.dataset.description = row.description || '';
+      link.dataset.collection = row.collection || '';
+      if (row.collection) collections.add(row.collection);
+      const number = document.createElement('small');
+      number.textContent = row.collection || 'CLIP ' + String(links.length + 1).padStart(2,'0');
+      const label = document.createElement('strong');
+      label.textContent = row.title || name;
+      const state = document.createElement('span');
+      state.className = 'state';
+      const present = filenames && filenames.includes(name);
+      state.textContent = present ? 'Listed' : filenames ? 'Unavailable' : 'Unverified';
+      link.append(number, label, state);
+      if (present) {
+        link.href = origin + '/' + name;
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          choose(link);
+        });
+      } else {
+        link.setAttribute('aria-disabled', 'true');
+      }
+      const item = document.createElement('li');
+      item.append(link);
+      library.append(item);
+      links.push(link);
+    }
+    if (collections.size) {
+      filter.add(new Option('All clips', ''));
+      for (const group of collections) filter.add(new Option(group, group));
+      filter.hidden = false;
+      filter.onchange = () => links.forEach(link => {
+        link.parentElement.hidden = !!filter.value && filter.value !== link.dataset.collection;
+      });
+    }
+  }
+
+  async function checkLibrary() {
+    const availability = readJSON(origin + '/availability.json').catch(() => null);
+    try {
+      const rows = await catalog();
+      if (!Array.isArray(rows)) throw new Error();
+      const files = await availability;
+      const online = Array.isArray(files);
+      showClips(rows, online ? files : null);
+      const count = links.filter(link => link.hasAttribute('href')).length;
+      server.textContent = online ? 'Server reached · ' + count + ' of ' + links.length + ' listed' : 'Server unreachable';
+      status.textContent = !online ? 'The catalog is online. Playback needs the Windows server. Check again when it is running.' :
+        count ? 'Choose a listed clip to start playback. MOV support depends on your browser.' : 'No clips are available for playback yet.';
+      refresh.hidden = online && count === links.length && count > 0;
+    } catch {
+      server.textContent = 'Catalog unavailable';
+      status.textContent = 'Could not load the video catalog. Try again shortly.';
+      refresh.hidden = false;
+    }
+  }
+  refresh.addEventListener('click', () => location.reload());
+  checkLibrary();
+
+  function report(label, message) {
+    clearTimeout(timer);
+    current.querySelector('.state').textContent = label;
+    status.textContent = message;
+  }
+
+  async function choose(link) {
+    const id = ++attempt;
+    if (current && ['Loading', 'Press play', 'Still waiting'].includes(current.querySelector('.state').textContent)) {
+      report('Untested', '');
+    }
+    current = link;
+    const filename = link.dataset.video;
+    player.pause();
+    links.forEach(item => item.removeAttribute('aria-current'));
+    link.setAttribute('aria-current','true');
+    title.textContent = link.querySelector('strong').textContent;
+    info.textContent = [title.textContent === filename ? '' : filename, link.dataset.description].filter(Boolean).join('\n');
+    info.hidden = !info.textContent;
+    direct.href = link.href;
+    direct.hidden = false;
+    report('Loading', 'Loading ' + filename + '…');
+    timer = setTimeout(() => {
+      report('Still waiting', 'No playback yet. Retry or check your connection.');
+    }, 15000);
+    document.getElementById('standby').hidden = true;
+    player.hidden = false;
+    player.src = link.href;
+    player.load();
+    if (matchMedia('(max-width: 700px)').matches) title.scrollIntoView({block:'center'});
+    try { await player.play(); } catch {
+      if (attempt === id && !player.error) report('Press play', 'Press play to start the video.');
+    }
+  }
+  player.addEventListener('playing', () => {
+    if (current && player.currentSrc === current.href && !player.paused) {
+      report('Started', 'Playback started in this browser.');
+    }
+  });
+  player.addEventListener('error', () => {
+    if (current && player.error) report('Failed', 'Playback failed. The server, file or browser may be the cause.');
+  });
+})();
+</script></body></html>

@@ -130,3 +130,11 @@ body.h { margin: 0; background: var(--h-bg); color: var(--h-ink); font-family: v
 .e-owner summary { cursor: pointer; color: var(--h-muted); font-size: 0.88rem; }
 .e-owner form { display: grid; gap: 12px; margin-top: 12px; }
 #clerk-box { min-height: 60px; }
+
+.h-actions .h-player { width: auto; display: flex; gap: 5px; padding-inline: 13px; color: var(--h-accent); font-weight: 600; }
+.h-player svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 460px) {
+  .h-bar { gap: 6px; }
+  .h-logo img { display: none; }
+  .h-actions .h-player { padding-inline: 8px; }
+}
