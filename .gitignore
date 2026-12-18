@@ -1,0 +1,13 @@
+*
+!.gitignore
+!vercel.json
+!README.md
+!requirements.lock
+!desktop.py
+!engine.py
+!materials.py
+!night.py
+!assistant_browser.py
+!job_sources.py
+!test_app.py
+!launch.cmd
