@@ -96,7 +96,10 @@ def run(batch,auto,progress,stop):
                 if not supported(j): continue
                 with db:
                     claimed=db.execute("""UPDATE jobs SET status='Review',note='Application opened',changed=?
-                         WHERE id=? AND status IN ('Inbox','Saved','Queued','Review')""",(e.now(),j["id"])).rowcount
+                         WHERE id=? AND status IN ('Inbox','Saved','Queued','Review')
+                         AND data=? AND EXISTS (SELECT 1 FROM base_pay
+                            WHERE job=jobs.id AND fingerprint=? AND hourly>?)""",
+                         (e.now(),j["id"],j["_snapshot"],e.pay_key(j),e.pay.FLOOR)).rowcount
                 if not claimed: continue
                 progress(f"Opening {j['company']}…")
                 page=browser.new_page()

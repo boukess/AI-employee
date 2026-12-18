@@ -5,6 +5,7 @@
 !requirements.lock
 !desktop.py
 !engine.py
+!pay.py
 !materials.py
 !night.py
 !assistant_browser.py

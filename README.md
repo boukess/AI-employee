@@ -4,6 +4,14 @@ This standalone branch stores the Windows client only. Keep the branch separate 
 
 ## Job platforms
 
+### Remote pay and tracking
+
+Discover prioritizes posted pay over $20/hour. The pay filter separates above-target listings, unknown rates and listings starting at or below $20. The source filter isolates LinkedIn, Indeed, Handshake or employer feeds. A job with no benefits can qualify. Benefits never offset a low base rate.
+
+Posted rates are estimates. The parser reads USD amounts in job descriptions and uses the lower end of ranges. It converts a full-time salary using 2,080 hours a year. Check state eligibility, schedule, pay period and the applicable location band on the employer page. Ignore variable earnings, commissions, equity, stipends and bonuses. Use **Verify pay** to record the guaranteed minimum, for example 21.50 or 52000/yr. Leave it blank to clear. Changes to the job description, employer, title or location invalidate the verification. Bulk queueing uses above-target candidates. Desktop applications require verified pay before autofill. Use **Open posting** for manual roles. The tracker keeps all earlier applications visible irrespective of their current pay.
+
+The desktop watches its SQLite database every 15 seconds while idle. Separate Codex scheduled checks can write to the same local tracker through job_sources.record_lead, engine.verify_pay and engine.change. A lead in Review or an external redirect is not proof of submission. Record Applied only after an employer or job board confirms receipt. Scheduled tasks and signed-in browser sessions stay on the device and are not included in this checkout. The app never reads browser credentials.
+
 Open **Menu > Job platforms and alerts**. Search LinkedIn, Indeed, Handshake, ZipRecruiter or Wellfound in your browser. Sign in directly on the board. Use **Add job** for individual URLs, including the title, company, remote location and description. Direct LinkedIn, Indeed and Handshake links are normalized to remove tracking parameters. Applications on those sites are completed manually and tracked with the status dropdown.
 
 Import saved plain text .eml alerts or choose **Refresh Gmail** for a read-only IMAP check using a Gmail app password. This is an optional on-demand import. Message formats vary. The importer recognizes title, company and location blocks ending in a direct job link. It skips unsupported tracking redirects, duplicates and nonmatching roles. Check posting details before applying. No password is saved. Existing public employer feeds remain available through Scan jobs.

@@ -16,6 +16,7 @@ from functools import cache
 from pathlib import Path
 from urllib.parse import urlsplit
 import yaml
+import pay
 
 ROOT = Path(os.environ.get("CAREERDESK_HOME", Path.home() / "AppData/Local/CareerDesk"))
 DATA = ROOT / "data"
@@ -229,6 +230,9 @@ def fetch(key):
             title,loc,url=x["text"],x["categories"].get("location",""),x["applyUrl"]
             if x.get("workplaceType")=="remote": loc=(loc or "")+" • Remote"
             desc=x.get("descriptionPlain","")+"\n"+"\n".join(m["content"] for m in x.get("lists",[]))
+            band=x.get("salaryRange") or {}
+            if band.get("currency")=="USD" and band.get("min") and band.get("interval") in ("per-hour","per-year"):
+                desc+="\nSalary range: $"+str(band["min"])+"/"+band["interval"][4:]
         else:
             if not x.get("isListed",True): continue
             title,loc,url,desc=x["title"],x["location"],x["applyUrl"],x.get("descriptionPlain")
@@ -245,6 +249,7 @@ def connect():
     db.executescript("""
     CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY, slug TEXT, source TEXT, data TEXT, status TEXT, first TEXT, seen TEXT, note TEXT DEFAULT '', changed TEXT);
     CREATE TABLE IF NOT EXISTS scans(source TEXT PRIMARY KEY, stamp TEXT, count INTEGER, error TEXT);
+    CREATE TABLE IF NOT EXISTS base_pay(job TEXT PRIMARY KEY REFERENCES jobs(id), fingerprint TEXT, hourly REAL);
     """)
     return db
 
@@ -263,17 +268,30 @@ def put(db,j):
                (ident,slug,j["source"],json.dumps(j),t,t,t))
     return ident
 
+def pay_key(j):
+    return hashlib.sha256(json.dumps([j[k] for k in ("company","title","location","description")]).encode()).hexdigest()
+
+def verify_pay(db,j,rate):
+    with db:
+        db.execute("DELETE FROM base_pay WHERE job=?",(j["id"],))
+        if rate is not None:
+            if not 0<=rate<10000: raise ValueError("Invalid hourly pay")
+            db.execute("INSERT INTO base_pay VALUES(?,?,?)",(j["id"],pay_key(j),rate))
+
 def get_jobs(db,p):
+    rates={(r[0],r[1]):r[2] for r in db.execute("SELECT job,fingerprint,hourly FROM base_pay")}
     rows=[]
     for row in db.execute("SELECT * FROM jobs ORDER BY first DESC"):
         j=dict(row)
-        j.update(json.loads(j.pop("data")))
+        snapshot=j.pop("data")
+        j.update(json.loads(snapshot))
+        j["_snapshot"]=snapshot
         result=evaluate(j,p)
         if not result and not remote_only(j) and j["status"] not in ("Applied","Interview","Offer","Closed","Check receipt"): continue
         if not result and j["status"]=="Inbox" and j["source"]!="Manual": continue
         j.update(result or dict(track="Other",score=0,matches=[],warnings=["Outside filters"]))
-        rows.append(j)
-    return sorted(rows,key=lambda j:(-j["score"],j["company"],j["title"]))
+        rows.append(pay.annotate(j,rates.get((j["id"],pay_key(j)))))
+    return sorted(rows,key=lambda j:(j["pay_group"],-j["score"],j["company"],j["title"]))
 
 def change(db,ident,status,note=None):
     if status not in STATES: raise ValueError(status)

@@ -8,9 +8,9 @@ from urllib.parse import urlsplit, parse_qs, quote_plus
 import engine as e
 
 SEARCH={
- "LinkedIn":"https://www.linkedin.com/jobs/search/?location=United+States&f_WT=2&keywords={}",
+ "LinkedIn":"https://www.linkedin.com/jobs/search/?geoId=103644278&f_WT=2&keywords={}",
  "Indeed":"https://www.indeed.com/jobs?l=Remote&q={}",
- "Handshake":"https://app.joinhandshake.com/job-search/remote?query={}",
+ "Handshake":"https://app.joinhandshake.com/job-search?remoteWork=remote&query={}",
  "ZipRecruiter":"https://www.ziprecruiter.com/jobs-search?location=Remote&search={}",
  "Wellfound":"https://wellfound.com/jobs?keywords={}"
 }
@@ -29,11 +29,13 @@ def canonical(url):
         key=match[1] if match else params.get("currentJobId",[""])[0]
         if key.isdigit():return site,"https://www.linkedin.com/jobs/view/"+key+"/"
     if site=="Indeed":
+        if u.hostname=="to.indeed.com" and re.fullmatch(r"/[A-Za-z0-9]+",u.path):
+            return site,"https://to.indeed.com"+u.path
         for k in ("jk","vjk"):
             key=params.get(k,[""])[0]
             if re.fullmatch("[a-fA-F0-9]{16}",key):return site,"https://www.indeed.com/viewjob?jk="+key
     if site=="Handshake":
-        match=re.search(r"/(?:stu/)?jobs/(\d+)(?:/|$)",u.path)
+        match=re.search(r"/(?:stu/)?(?:jobs|job-search)/(\d+)(?:/|$)",u.path)
         if match:return site,"https://app.joinhandshake.com/jobs/"+match[1]
     if site=="Wellfound" and re.match(r"/jobs/\d+",u.path):
         return site,"https://wellfound.com"+u.path
@@ -93,8 +95,39 @@ def insert(db,p,jobs):
             if not valid:continue
             j["source"],j["url"]=valid
             if not e.evaluate(j,p):continue
-            if db.execute("SELECT 1 FROM jobs WHERE json_extract(data,'$.url')=?",(j["url"],)).fetchone():continue
+            if find_existing(db,j):continue
             e.put(db,j)
             count+=1
     return count
+
+def find_existing(db,j):
+    """Return the most advanced matching application across job boards."""
+    return db.execute("""SELECT id,status FROM jobs WHERE json_extract(data,'$.url')=?
+        OR (lower(trim(json_extract(data,'$.company')))=lower(trim(?))
+        AND lower(trim(json_extract(data,'$.title')))=lower(trim(?)))
+        ORDER BY CASE WHEN status IN ('Applied','Interview','Offer','Closed') THEN 0
+                      WHEN status IN ('Inbox','Saved','Queued') THEN 2 ELSE 1 END LIMIT 1""",
+        (j["url"],j["company"],j["title"])).fetchone()
+
+def record_lead(db,j,note,base_hourly=None):
+    """Log a reviewed lead before applying. Only pass an employer-confirmed base rate."""
+    import json
+    job={k:j[k] for k in ("company","title","location","source","description","url")}
+    board=canonical(job["url"])
+    if board: job["source"],job["url"]=board
+    if not e.remote_only(job): raise ValueError("Remote jobs only")
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        old=find_existing(db,job)
+        if old and old["status"] not in ("Inbox","Saved","Queued"):
+            raise ValueError("Existing application or review. Check the tracker first.")
+        ident=old["id"] if old else e.put(db,job)
+        if base_hourly is not None:
+            if not e.pay.FLOOR<base_hourly<10000: raise ValueError("Base must exceed $20/hour")
+            stored=json.loads(db.execute("SELECT data FROM jobs WHERE id=?",(ident,)).fetchone()[0])
+            if e.identity(stored["url"])!=e.identity(job["url"]):
+                raise ValueError("Check the existing posting before verifying a different URL.")
+            db.execute("INSERT OR REPLACE INTO base_pay VALUES(?,?,?)",(ident,e.pay_key(stored),base_hourly))
+        db.execute("UPDATE jobs SET status='Review',note=?,changed=? WHERE id=?",(note,e.now(),ident))
+    return ident
 

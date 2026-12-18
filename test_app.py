@@ -31,10 +31,59 @@ class Tests(unittest.TestCase):
     def setUp(self):
         self.db=e.connect()
         with self.db:
+            self.db.execute("DELETE FROM base_pay")
             self.db.execute("DELETE FROM jobs")
             self.id=e.put(self.db,self.base)
         self.j=e.get_jobs(self.db,self.p)[0]
     def tearDown(self): self.db.close()
+    def test_base_pay(self):
+        import pay
+        for text,group in [
+            ("$20/hour plus medical coverage",3),("$20.01 per hour. No benefits.",1),
+            ("$19 to $28 an hour plus commission",3),("$21-$25/hr, no perks",1),
+            ("$41,600/year",3),("$41,601 per year",1),
+            ("$50K-$65K base + variable",1),("Salary: $60,000 - $80,000",1),
+            ("Up to $35/hour",2),("OTE $80,000/year",2),
+            ("$18/hr base with $28/hr OTE",3),("CAD $29/hr",2),
+            ("Stipend $25/hour",2),("Health, dental and 401k",2)]:
+            with self.subTest(text=text):
+                row=pay.annotate(dict(description=text))
+                self.assertEqual(row['pay_group'],group)
+                self.assertFalse(row['pay_verified'])
+    def test_external_refresh_and_pay(self):
+        w=d.Main()
+        try:
+            e.verify_pay(self.db,self.j,21.50)
+            w.refresh_external()
+            w.pay_filter.setCurrentIndex(4)
+            self.assertTrue(w.current()["pay_verified"])
+            with self.db:e.put(self.db,dict(self.base,description="$19/hour"))
+            w.refresh_external()
+            self.assertFalse(w.visible)
+            w.pay_filter.setCurrentIndex(3)
+            self.assertEqual(w.current()["hourly"],19)
+            e.change(self.db,self.id,"Applied")
+            w.refresh_external()
+            w.navigate("Applications")
+            self.assertEqual(w.current()["id"],self.id)
+        finally:w.close()
+    def test_scheduled_record(self):
+        import job_sources as f
+        job=dict(self.base,company="Sample",url="https://app.joinhandshake.com/jobs/123",source="Handshake")
+        with self.assertRaises(ValueError): f.record_lead(self.db,job,"test",20)
+        ident=f.record_lead(self.db,job,"No perks",21)
+        row=next(x for x in e.get_jobs(self.db,self.p) if x["id"]==ident)
+        self.assertTrue(row["pay_verified"])
+        e.change(self.db,ident,"Applied","Employer confirmed")
+        with self.assertRaises(ValueError):
+            f.record_lead(self.db,dict(job,url="https://www.linkedin.com/jobs/view/123/"),"duplicate",22)
+        self.assertEqual(f.find_existing(self.db,job)["status"],"Applied")
+    def test_nationwide_boards(self):
+        import job_sources as f
+        self.assertIn("geoId=103644278",f.search_url("LinkedIn","sales"))
+        self.assertIn("remoteWork=remote",f.search_url("Handshake","support"))
+        self.assertEqual(f.canonical("https://app.joinhandshake.com/job-search/123?query=sales")[1],"https://app.joinhandshake.com/jobs/123")
+        self.assertEqual(f.canonical("https://to.indeed.com/abc123")[0],"Indeed")
 
     def test_sources(self):
         self.assertGreater(len(e.registry()),1000)

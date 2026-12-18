@@ -2,6 +2,7 @@
 import copy
 import json
 import os
+import sqlite3
 import sys
 import traceback
 from pathlib import Path
@@ -76,7 +77,8 @@ class Card(QStyledItemDelegate):
         w=r.width()
         write(16,25,w-90,j["company"],13,"#b5cafa",True)
         write(16,50,w-84,j["title"],16,"#f6f7fc",True)
-        write(16,73,w-82,j["location"].replace("\t"," "),13,"#b8c2d9")
+        rate=j["pay_label"].split(" · ")[-1]
+        write(16,73,w-82,rate+"   ·   "+j["location"].replace("\t"," "),13,"#b8c2d9")
         write(16,90,w-26,j["source"].split("/")[0].title()+"    ·    "+j["status"]+("    ·    Autofill" if browser.supported(j) else ""),11,"#939fbb")
         center=QPoint(r.right()-34,r.y()+36)
         q.setBrush(Qt.NoBrush)
@@ -351,6 +353,10 @@ class Main(QMainWindow):
         self.score=combo(["All scores","75+ score","60+ score","45+ score"])
         self.kind=combo(["All forms","Autofill","Manual"])
         self.sort=combo(["Best match","Recently found","Company"])
+        self.pay_filter=combo(["All pay","Above $20/hr","Check pay","$20/hr or less","Verified above $20/hr"])
+        self.board_filter=combo(["All sources","LinkedIn","Indeed","Handshake","Employer feeds","Manual"])
+        self.pay_filter.setToolTip("Minimum posted pay, annualized at 2,080 hours. Confirm base pay before applying.")
+        v.addLayout(line(self.pay_filter,self.board_filter,label("Benefits optional   ·   Base pay above $20/hr","sub"),None))
         self.multi=button("Queue results",self.queue_results)
         self.prepare=button("Prepare all files",self.prepare_files)
         self.count=label("","sub")
@@ -381,6 +387,9 @@ class Main(QMainWindow):
         self.state=combo(e.STATES)
         self.hidejob=button("Hide",lambda:self.move("Hidden"))
         detail.addLayout(line(self.source,None,self.hidejob,self.state))
+        self.pay_info=label("","company")
+        self.pay_edit=button("Verify pay",self.set_pay)
+        detail.addLayout(line(self.pay_info,None,self.pay_edit))
         self.jobtitle=label("","job",True)
         self.employer=label("","company",True)
         self.match=label("","tag",True)
@@ -416,10 +425,24 @@ class Main(QMainWindow):
         self.list.currentRowChanged.connect(self.detail)
         self.state.activated.connect(lambda _:self.move(self.state.currentText()))
         self.query.textChanged.connect(self.render)
-        for w in (self.track,self.score,self.kind,self.sort): w.currentIndexChanged.connect(self.render)
+        self.filters=(self.track,self.score,self.kind,self.sort,self.pay_filter,self.board_filter)
+        for w in self.filters: w.currentIndexChanged.connect(self.render)
         self.reload()
         self.status.setText("Check the employer’s location requirements before applying.")
+        self.sync_timer=QTimer(self)
+        self.sync_timer.timeout.connect(self.refresh_external)
+        self.sync_timer.start(15000)
+    def refresh_external(self):
+        if self.worker or QApplication.activeModalWidget() or QApplication.activePopupWidget():
+            return
+        try:
+            if self.db.execute("PRAGMA data_version").fetchone()[0] != self.data_version:
+                self.reload()
+        except sqlite3.OperationalError:
+            self.data_version=None
+            self.status.setText("Could not refresh jobs. Retrying in 15 seconds.")
     def reload(self):
+        self.data_version=self.db.execute("PRAGMA data_version").fetchone()[0]
         self.rows=e.get_jobs(self.db,self.p)
         self.person.setText(m.name(self.p))
         self.landing.set_count(sum(j["status"]=="Inbox" for j in self.rows))
@@ -448,8 +471,9 @@ class Main(QMainWindow):
         self.render()
     def reset(self):
         self.query.clear()
-        for w in (self.track,self.score,self.kind,self.sort): w.setCurrentIndex(0)
+        for w in self.filters: w.setCurrentIndex(0)
     def render(self,*_):
+        previous=self.current() if hasattr(self,"visible") else None
         self.title.setText(self.view.upper())
         self.batch.setVisible(self.view=="Apply queue")
         self.prepare.setVisible(self.view=="Apply queue")
@@ -464,6 +488,12 @@ class Main(QMainWindow):
         rows=[]
         for j in self.rows:
             if j["status"] not in VIEWS[self.view] or j["score"]<threshold: continue
+            band=self.pay_filter.currentIndex()
+            if band==4 and not j["pay_verified"]: continue
+            if 0<band<4 and band!=j["pay_group"]: continue
+            source=j["source"]
+            if source.split("/")[0].lower() in ("lever","greenhouse","ashby"): source="Employer feeds"
+            if self.board_filter.currentIndex() and source!=self.board_filter.currentText(): continue
             if self.track.currentIndex() and j["track"]!=self.track.currentText(): continue
             if self.kind.currentIndex() and browser.supported(j)!=(self.kind.currentIndex()==1): continue
             if query:
@@ -479,18 +509,38 @@ class Main(QMainWindow):
         for j in rows:
             item=QListWidgetItem()
             item.setData(Qt.UserRole,j)
-            item.setToolTip(j["title"]+"\n"+j["company"])
+            item.setToolTip(j["title"]+"\n"+j["company"]+"\n"+j["pay_label"])
             self.list.addItem(item)
         self.list.blockSignals(False)
-        self.list.setCurrentRow(0)
+        self.list.setCurrentRow(next((i for i,j in enumerate(rows) if previous and j["id"]==previous["id"]),0))
         if not rows: self.detail(-1)
     def current(self):
         n=self.list.currentRow()
         return self.visible[n] if 0<=n<len(self.visible) else None
+    def set_pay(self):
+        j=self.current()
+        if self.worker or not j:return
+        value,ok=QInputDialog.getText(self,"Verify base pay",
+            "Enter the lowest guaranteed USD hourly rate from the employer.\n"
+            "Exclude bonuses, commissions and benefits. For a full-time salary,\n"
+            "enter the annual amount followed by /yr. Leave blank to reset.")
+        if not ok:return
+        import re
+        s=value.strip().lower().replace("$","").replace(",","")
+        if s and not re.fullmatch(r"\d+(?:\.\d{1,2})?(?:/yr|/hr)?",s):
+            QMessageBox.warning(self,"Pay","Use 21.50 or 52000/yr.")
+            return
+        rate=float(s.split("/")[0])/(2080 if s.endswith("/yr") else 1) if s else None
+        if rate is not None and rate>=10000:
+            QMessageBox.warning(self,"Pay","Use /yr for annual salaries.")
+            return
+        e.verify_pay(self.db,j,rate)
+        self.reload()
     def detail(self,_):
         j=self.current()
         self.right.setCurrentIndex(0 if j else 1)
         if not j: return
+        self.pay_info.setText(j["pay_label"]+("   ·   Below target" if j["pay_group"]==3 else ""))
         self.state.setCurrentText(j["status"])
         self.source.setText(j["source"].split("/")[0].upper()+"   /   "+str(j["score"])+" FIT")
         self.jobtitle.setText(j["title"][:115])
@@ -505,9 +555,9 @@ class Main(QMainWindow):
         self.content[0].setPlainText(j["description"] or "Open the employer’s posting for the full description.")
         self.content[1].setPlainText(m.letter(j,self.p))
         self.content[2].setPlainText(f"{j['title']}\n{j['location']}\n\n{j['url']}\n\n{j['track']}   •   {j['source']}\nFirst found   {j['first']}\nLast seen   {j['seen']}\nStatus updated   {j['changed']}\n\n{j['note']}\n\nMatch score uses job title, skills, location and experience signals. It is not a hiring probability.")
-        valid=j["status"] in ("Inbox","Saved","Queued","Review") and e.remote_only(j)
+        valid=j["status"] in ("Inbox","Saved","Queued","Review") and e.remote_only(j) and j["pay_group"]!=3
         self.apply.setEnabled(valid and not self.worker)
-        self.apply.setText("Autofill form" if browser.supported(j) else "Prepare files")
+        self.apply.setText(("Autofill form" if browser.supported(j) else "Prepare files") if j["pay_verified"] else "Check pay")
         self.savejob.setVisible(j["status"]=="Inbox")
         self.queue.setVisible(valid and j["status"]!="Queued")
         self.hidejob.setVisible(j["status"] in ("Inbox","Saved","Queued"))
@@ -527,8 +577,10 @@ class Main(QMainWindow):
         self.render()
         self.list.setCurrentRow(min(idx,len(self.visible)-1))
     def queue_results(self):
-        rows=self.visible
-        if not rows: return
+        rows=[j for j in self.visible if j["pay_group"]==1 and e.remote_only(j)]
+        if not rows:
+            self.status.setText("No posted or verified base pay above $20/hr. Use Verify pay to add missing rates.")
+            return
         if QMessageBox.question(self,"Queue results",f"Add all {len(rows)} filtered roles to your local queue? No information will be sent.")==QMessageBox.Yes:
             with self.db:
                 for j in rows:
@@ -576,7 +628,8 @@ class Main(QMainWindow):
         def launch(name):
             QDesktopServices.openUrl(QUrl(feeds.search_url(name,term.text())))
         v.addLayout(line(*(button(k,lambda name=k:launch(name)) for k in feeds.SEARCH)))
-        v.addWidget(label("Open a search in your browser. Sign in there if prompted. Use Add job for a single posting or import job alert emails below.","sub",True))
+        v.addWidget(label("Open a remote search in your browser. Sign in there if prompted. Benefits are optional. Verify the lowest guaranteed rate before applying.","sub",True))
+        v.addWidget(label("Scheduled checks run separately through Codex on this PC. New records refresh every 15 seconds. Applications shows confirmed submissions. Needs review includes pending forms and missing receipts.","sub",True))
         v.addWidget(label("Import remote matches","company"))
         v.addWidget(label("Read plain text alerts from saved .eml files or refresh Gmail over read-only IMAP. Gmail uses an app password for this refresh only. Never enter your regular password. Unrecognized alerts are skipped.","sub",True))
         feedback=label("","tag",True)
@@ -669,8 +722,15 @@ class Main(QMainWindow):
         else: self.status.setText("Queue jobs from Discover or Saved first.")
     def start(self,rows):
         if self.worker:return
-        rows=[j for j in rows if e.remote_only(j)]
-        if not rows: return
+        if len(rows)==1 and rows[0] and not rows[0]["pay_verified"] and self.current()==rows[0]:
+            self.set_pay()
+            return
+        fresh={j["id"]:j for j in e.get_jobs(self.db,self.p)}
+        rows=[fresh[j["id"]] for j in rows if j and j["id"] in fresh]
+        rows=[j for j in rows if e.remote_only(j) and j["pay_verified"] and j["status"] in ("Inbox","Saved","Queued","Review")]
+        if not rows:
+            self.status.setText("Use Verify pay to confirm a base rate above $20/hr first.")
+            return
         supported=[j for j in rows if browser.supported(j)]
         if not supported:
             for j in rows: m.packet(j,self.p)
@@ -681,7 +741,7 @@ class Main(QMainWindow):
         d.setWindowTitle("Review application session")
         d.resize(650,560)
         v=stack(d,20,12)
-        v.addWidget(label(f"Apply to {len(supported)} selected roles","job"))
+        v.addWidget(label(f"Apply to {len(supported)} roles with verified pay above $20/hr","job"))
         c=self.p["personal_information"]
         v.addWidget(label(m.name(self.p)+"   •   "+c["email"]+"   •   "+c["phone"],"sub",True))
         v.addWidget(label("Chrome will enter contact details and upload your résumé to each employer listed below. Sites may save details immediately. Finish remaining questions and close the tab to continue.","",True))
