@@ -31,14 +31,14 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
 </style></head><body>
 <header><nav class="wrap"><a class="brand" href="https://frbouke.com/">BOUKE</a><span class="player-tab" aria-current="page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z"/></svg>Player</span><a class="back" href="https://frbouke.com/">Back to FRBOUKE</a></nav></header>
 <main>
-<section class="hero"><div class="wrap"><span class="kicker">BOUKEOS · VIDEO LIBRARY</span><h1>Every frame.</h1><p class="muted">Original MOVs from BoukeOS. Select a clip to play.</p></div></section>
+<section class="hero"><div class="wrap"><span class="kicker">BOUKEOS · VIDEO LIBRARY</span><h1>Every frame.</h1><p class="muted">Original videos from BoukeOS. Select an available clip to play.</p></div></section>
 <div class="wrap layout"><section class="panel" aria-label="Video player"><h2 id="now">Choose a clip</h2>
 <div class="slate" id="standby" aria-hidden="true"><span>BOUKE</span></div>
 <video id="player" hidden controls playsinline preload="none" aria-labelledby="now"></video>
 <p id="info" hidden></p>
 <p class="muted" id="status" role="status">Checking which clips are available…</p>
 <button id="refresh" type="button" hidden>Check again</button>
-<a id="direct" class="direct" hidden>Open original MOV</a></section>
+<a id="direct" class="direct" hidden>Open original video</a></section>
 <section class="panel" aria-labelledby="clips"><h2 id="clips">The collection</h2>
 <p id="server" role="status">Checking Windows server…</p>
 <select id="filter" aria-label="Collection" hidden></select>
@@ -58,7 +58,34 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
   const info = document.getElementById('info');
   const refresh = document.getElementById('refresh');
   const links = [];
-  const allowed = new Set(["IMG_0351.MOV", "IMG_0354.MOV", "IMG_0355.MOV", "IMG_0357.MOV", "IMG_0358.MOV", "IMG_0361.MOV", "IMG_0364.MOV", "IMG_0365.MOV", "IMG_0366.MOV"]);
+  const windowsStems = new Set(['IMG_0351','IMG_0352','IMG_0357','IMG_0358','IMG_0361','IMG_0364','IMG_0366','IMG_8092']);
+  const addedStems = ['IMG_0352', 'IMG_8092'];
+  function videoStem(name) {
+    if (typeof name !== 'string') return null;
+    const match = /^(IMG_[0-9]+)\.(mov|mp4|m4v|webm)$/i.exec(name);
+    if (!match || match[0] !== name) return null;
+    const stem = match[1].toUpperCase();
+    return windowsStems.has(stem) ? stem : null;
+  }
+  function windowsEntries(rows, files) {
+    const names = new Map();
+    for (const filename of files || []) {
+      const stem = videoStem(filename);
+      if (stem && !names.has(stem)) names.set(stem, filename);
+    }
+    const entries = [];
+    const seen = new Set();
+    for (const row of rows) {
+      const stem = videoStem(row?.filename);
+      if (!stem || seen.has(stem)) continue;
+      seen.add(stem);
+      entries.push({...row, filename: names.get(stem) || row.filename});
+    }
+    for (const stem of addedStems) {
+      if (!seen.has(stem) && names.has(stem)) entries.push({filename:names.get(stem), title:stem});
+    }
+    return entries;
+  }
   let current;
   let timer;
   let attempt = 0;
@@ -95,7 +122,7 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     const seen = new Set();
     for (const row of rows) {
       const name = row.filename;
-      if (!allowed.has(name) || seen.has(name)) continue;
+      if (!videoStem(name) || seen.has(name)) continue;
       seen.add(name);
       const link = document.createElement('a');
       link.className = 'clip';
@@ -113,7 +140,7 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
       state.textContent = present ? 'Listed' : filenames ? 'Unavailable' : 'Unverified';
       link.append(number, label, state);
       if (present) {
-        link.href = origin + '/' + name;
+        link.href = origin + '/' + encodeURIComponent(name);
         link.addEventListener('click', event => {
           if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
@@ -144,7 +171,7 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
       if (!Array.isArray(rows)) throw new Error();
       const files = await availability;
       const online = Array.isArray(files);
-      showClips(rows, online ? files : null);
+      showClips(windowsEntries(rows, online ? files : null), online ? files : null);
       const count = links.filter(link => link.hasAttribute('href')).length;
       server.textContent = online ? 'Server reached · ' + count + ' of ' + links.length + ' listed' : 'Server unreachable';
       status.textContent = !online ? 'The catalog is online. Playback needs the Windows server. Check again when it is running.' :
