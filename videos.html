@@ -86,8 +86,8 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     player.addEventListener(event, updateSeekControls);
   }
   const links = [];
-  const windowsStems = new Set(['IMG_0351','IMG_0352','IMG_0357','IMG_0358','IMG_0361','IMG_0364','IMG_0366','IMG_8092']);
-  const addedStems = ['IMG_0352', 'IMG_8092'];
+  const windowsStems = new Set(['IMG_0351','IMG_0357','IMG_0361','IMG_0366','IMG_8092']);
+  const addedStems = ['IMG_8092'];
   function videoStem(name) {
     if (typeof name !== 'string') return null;
     const match = /^(IMG_[0-9]+)\.(mov|mp4|m4v|webm)$/i.exec(name);
