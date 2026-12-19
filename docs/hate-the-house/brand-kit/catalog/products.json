@@ -1,0 +1,167 @@
+[
+  {
+    "id": "conflict-tee",
+    "name": "Conflict Tee",
+    "category": "Tee",
+    "design": "Distressed black silhouette; chest wordmark; physical diagonal chain; red accents.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "demons-hoodie",
+    "name": "Demons Hoodie",
+    "category": "Hoodie",
+    "design": "Black hoodie; red sleeve graphics; physical chain and charms; skeletal spider back; stitched patches.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "same-walls-crewneck",
+    "name": "Same Walls Crewneck",
+    "category": "Crewneck",
+    "design": "Black crewneck; chest mark; chain; spider back; red accents and patches.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "motion-shorts",
+    "name": "Motion Shorts",
+    "category": "Shorts",
+    "design": "Black cargo silhouette; red graphics; hardware; rear spider.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "structure-cargo-pants",
+    "name": "Structure Cargo Pants",
+    "category": "Pants",
+    "design": "Black cargo panels; red graphics; physical chain and hardware.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "flow-track-pants",
+    "name": "Flow Track Pants",
+    "category": "Pants",
+    "design": "Long black silhouette with red graphics down the legs.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "essential-beanie",
+    "name": "Essential Beanie",
+    "category": "Headwear",
+    "design": "Black cuffed beanie with bone cross.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "signal-cap",
+    "name": "Signal Cap",
+    "category": "Headwear",
+    "design": "Black curved-brim cap; scratched house wordmark and red accents.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "obscure-balaclava",
+    "name": "Obscure Balaclava",
+    "category": "Headwear",
+    "design": "Black balaclava with red graphics.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "spike-necklace",
+    "name": "Spike Necklace",
+    "category": "Jewelry",
+    "design": "Silver-tone chain and long pointed charm; alloy and dimensions unconfirmed.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "crown-ring",
+    "name": "Crown Ring",
+    "category": "Jewelry",
+    "design": "Angular crown form; dark recesses and silver-tone edges; alloy and ring sizes unconfirmed.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "bind-bracelet",
+    "name": "Bind Bracelet",
+    "category": "Jewelry",
+    "design": "Linked silver-tone metal forms; clasp, alloy and sizing unconfirmed.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "mark-keychain",
+    "name": "Mark Keychain",
+    "category": "Accessory",
+    "design": "Pointed charm suspended from chain and key ring.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "restraint-belt",
+    "name": "Restraint Belt",
+    "category": "Accessory",
+    "design": "Black strap; metal eyelets; silver-tone buckle; material and sizing unconfirmed.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  },
+  {
+    "id": "void-eyewear",
+    "name": "Void Eyewear",
+    "category": "Eyewear",
+    "design": "Sweeping black frame with dark lenses; lens performance and protection unverified.",
+    "price": null,
+    "status": "development",
+    "fulfillment": "exact-design made-to-order",
+    "supplier": null,
+    "sampleApproved": false
+  }
+]
