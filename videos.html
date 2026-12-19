@@ -150,49 +150,6 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
       {apikey: publishableKey});
   }
 
-  // Match actual player behavior: a filename or a successful HTTP response is not
-  // proof that this browser can load a video frame. Stop each probe immediately.
-  function probeClip(filename) {
-    return new Promise(resolve => {
-      const probe = document.createElement('video');
-      probe.preload = 'auto';
-      probe.muted = true;
-      probe.playsInline = true;
-      const done = readable => {
-        clearTimeout(deadline);
-        probe.onloadeddata = null;
-        probe.onerror = null;
-        probe.removeAttribute('src');
-        probe.load();
-        resolve(readable);
-      };
-      const deadline = setTimeout(() => done(false), 10000);
-      probe.onloadeddata = () => done(probe.readyState >= 2 && probe.videoWidth > 0 && probe.videoHeight > 0);
-      probe.onerror = () => done(false);
-      probe.src = origin + '/' + encodeURIComponent(filename);
-      probe.load();
-    });
-  }
-
-  async function readableClips(entries) {
-    const results = new Array(entries.length);
-    let next = 0;
-    async function worker() {
-      while (next < entries.length) {
-        const i = next++;
-        const entry = entries[i];
-        for (const filename of entry.candidates) {
-          if (await probeClip(filename)) {
-            results[i] = {...entry, filename};
-            break;
-          }
-        }
-      }
-    }
-    await Promise.all(Array.from({length: Math.min(4, entries.length)}, worker));
-    return results.filter(Boolean);
-  }
-
   function showClips(rows) {
     const collections = new Set();
     const seen = new Set();
@@ -213,7 +170,7 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
       label.textContent = row.title || name;
       const state = document.createElement('span');
       state.className = 'state';
-      state.textContent = 'Ready';
+      state.textContent = 'Available';
       link.append(number, label, state);
       link.href = origin + '/' + encodeURIComponent(name);
       link.addEventListener('click', event => {
@@ -248,14 +205,16 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
         status.textContent = 'No videos can be verified right now. Keep the Windows video server running and try again.';
         return;
       }
-      const candidates = windowsEntries(rows, files);
-      server.textContent = 'Checking which videos can play…';
-      status.textContent = 'Only videos this browser can load will appear.';
-      showClips(await readableClips(candidates));
+      // Do not prefetch every video over the home uplink. A slow initial frame
+      // must not remove an existing copy from the gallery.
+      const candidates = windowsEntries(rows, files)
+        .map(entry => ({...entry, filename: entry.candidates.find(name => /\.(mp4|m4v|webm)$/i.test(name))}))
+        .filter(entry => entry.filename);
+      showClips(candidates);
       const count = links.length;
-      server.textContent = count + (count === 1 ? ' playable video' : ' playable videos');
+      server.textContent = count + (count === 1 ? ' video available' : ' videos available');
       status.textContent = count ? 'Choose a video to start playback.' :
-        'No videos passed the playback check in this browser. Try again after checking your connection or video files.';
+        'No browser-compatible copies are listed by the video server yet.';
     } catch {
       server.textContent = 'Catalog unavailable';
       status.textContent = 'Could not load the video catalog. Try again shortly.';
@@ -274,7 +233,7 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
   async function choose(link) {
     const id = ++attempt;
     if (current && ['Loading', 'Press play', 'Still waiting'].includes(current.querySelector('.state').textContent)) {
-      report('Ready', '');
+      report('Available', '');
     }
     current = link;
     const filename = link.dataset.video;
@@ -289,16 +248,16 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     direct.hidden = false;
     report('Loading', 'Loading ' + filename + '…');
     timer = setTimeout(() => {
-      report('Still waiting', 'No playback yet. Retry or check your connection.');
-    }, 15000);
+      report('Still waiting', 'The video is still loading. Large videos can take longer.');
+    }, 20000);
     document.getElementById('standby').hidden = true;
     player.hidden = false;
     player.src = link.href;
     player.load();
     updateSeekControls();
     if (matchMedia('(max-width: 700px)').matches) title.scrollIntoView({block:'center'});
-    try { await player.play(); } catch {
-      if (attempt === id && !player.error) report('Press play', 'Press play to start the video.');
+    try { await player.play(); } catch (error) {
+      if (attempt === id && error.name === 'NotAllowedError' && !player.error) report('Press play', 'Press play to start the video.');
     }
   }
   player.addEventListener('playing', () => {
