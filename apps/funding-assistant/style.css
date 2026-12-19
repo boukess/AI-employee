@@ -1,0 +1,26 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f0;color:#1b3431;font:16px/1.5 system-ui;overflow-wrap:anywhere}
+main,header{max-width:1080px;margin:auto;padding:24px}
+header,nav{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ccd6d1;gap:8px;flex-wrap:wrap}
+header a,summary{font-weight:700;text-decoration:none;cursor:pointer}
+small{font-size:12px;letter-spacing:.08em;color:#506864}
+h1,h2,h3{line-height:1.2;margin:12px 0}
+h1{font: bold clamp(32px,5vw,52px) Georgia}
+h2{margin-top:32px;font-size:22px}
+a{color:#00645c;text-underline-offset:3px}
+nav{justify-content:start;margin-top:28px}
+nav a{padding:10px;text-decoration:none}
+.active{border-bottom:3px solid #00645c;font-weight:bold}
+section,details{background:white;padding:20px;border:1px solid #dbe2de;border-radius:12px;margin:12px 0}
+.grid,.card{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.card{align-items:center}
+.badge,.alert,[role=status]{background:#fff0ce;padding:5px 10px;border-radius:6px;color:#784800}
+.Eligible,[role=status]{background:#cff3dd;color:#185333}
+.Ineligible{background:#fbe1dc;color:#822c1c}
+ul{margin-bottom:0;font-size:14px}
+label{display:block;margin:12px 0;font-size:14px;font-weight:600}
+input:not([type=checkbox]),textarea,select,button{display:block;font:inherit;font-weight:400;width:100%;border:1px solid #a1b1aa;padding:10px;border-radius:6px;margin-top:6px;color:inherit;background:white}
+textarea{resize:vertical}
+button{display:inline-block;width:auto;background:#005e54;color:white;cursor:pointer;padding:10px 16px;margin:8px 8px 8px 0;border:0;font-weight:600}
+button:hover{background:#14443f}
+pre{white-space:pre-wrap;background:#f4f5f0;padding:18px;font:15px/1.5 system-ui}
