@@ -26,7 +26,8 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
 #filter{width:100%;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px;margin:0 0 12px}
 #info{white-space:pre-line;overflow-wrap:anywhere}
 #refresh{font:inherit;font-size:.9rem;cursor:pointer;border-radius:8px;border:1px solid var(--line);padding:8px 13px;color:var(--ink);background:#1b2031;margin-right:8px}
-#refresh:hover{border-color:var(--accent)}
+#refresh:not(:disabled):hover{border-color:var(--accent)}
+#refresh:disabled{opacity:.65;cursor:wait}
 .seek-controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:12px}
 .seek-controls button{font:inherit;font-size:.9rem;min-height:44px;min-width:84px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:#1b2031;cursor:pointer}
 .seek-controls button:not(:disabled):hover{border-color:var(--accent)}
@@ -193,16 +194,33 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
     }
   }
 
+  let checking = false;
+  let catalogReady = false;
+  let recheck;
+  function cancelRecheck() {
+    clearTimeout(recheck);
+    recheck = undefined;
+  }
+  function scheduleRecheck() {
+    cancelRecheck();
+    if (!document.hidden && !catalogReady) recheck = setTimeout(checkLibrary, 30000);
+  }
+
   async function checkLibrary() {
+    if (checking || catalogReady) return;
+    checking = true;
+    cancelRecheck();
+    refresh.disabled = true;
+    if (refresh.hidden) refresh.textContent = 'Check again';
+    else refresh.textContent = 'Checking…';
     const availability = readJSON(origin + '/availability.json').catch(() => null);
     try {
       const rows = await catalog();
       if (!Array.isArray(rows)) throw new Error();
       const files = await availability;
-      refresh.hidden = false;
       if (!Array.isArray(files)) {
-        server.textContent = 'Video server unreachable';
-        status.textContent = 'No videos can be verified right now. Keep the Windows video server running and try again.';
+        server.textContent = 'Video server offline';
+        status.textContent = 'The site is online, but its video host is not reachable right now. Keep this tab open to reconnect automatically, or check again.';
         return;
       }
       // Do not prefetch every video over the home uplink. A slow initial frame
@@ -212,16 +230,26 @@ header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;j
         .filter(entry => entry.filename);
       showClips(candidates);
       const count = links.length;
+      catalogReady = count > 0;
       server.textContent = count + (count === 1 ? ' video available' : ' videos available');
       status.textContent = count ? 'Choose a video to start playback.' :
-        'No browser-compatible copies are listed by the video server yet.';
+        'The video host is online but hasn’t listed any playable copies yet. This page will check again.';
     } catch {
       server.textContent = 'Catalog unavailable';
-      status.textContent = 'Could not load the video catalog. Try again shortly.';
-      refresh.hidden = false;
+      status.textContent = 'Could not load the video catalog. This page will check again.';
+    } finally {
+      checking = false;
+      refresh.hidden = catalogReady;
+      refresh.disabled = false;
+      refresh.textContent = 'Check again';
+      scheduleRecheck();
     }
   }
-  refresh.addEventListener('click', () => location.reload());
+  refresh.addEventListener('click', checkLibrary);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelRecheck();
+    else checkLibrary();
+  });
   checkLibrary();
 
   function report(label, message) {
