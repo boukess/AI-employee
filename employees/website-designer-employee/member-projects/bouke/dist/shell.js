@@ -32,3 +32,9 @@
     location.href = "./index.html" + (q.trim() ? "?q=" + encodeURIComponent(q.trim()) : "") + "#shop-h";
   });
 })();
+
+// Optional public liquid-glass navigation; the original menu still works without it.
+(function(){
+ var script=document.createElement("script");
+ script.src="/assets/flow-nav.js";script.defer=true;document.head.appendChild(script);
+})();
