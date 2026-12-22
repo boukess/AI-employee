@@ -1,58 +1,37 @@
-# Rate card: BOUKE freelance
+# BOUKE Studio | Rate card
 
-Set 2026-12-04, revised the same day at the member's request: packages range from $2,000 to $10,000. This is the single source for every freelance price. `dist/hire.html`, `pdf/services.html` (which renders `BOUKE-Services-and-Pricing.pdf`), INTRO-EMAIL.md and EMAILS.md copy these numbers; update them in the same change when a price moves.
+Current as of December 22, 2026. Supersedes the initial $2,000 to $10,000 offer. BOUKE Studio is Michael Bloodworth's client-facing services business; FRBOUKE creator editing/shop products remain separate. Contact: boukeorg@gmail.com. All ranges are indicative USD project quotes, confirmed in writing before work starts.
 
-All package prices are **starting points**. The fixed quote is set after the consultation.
+**Christmas special:** free consultation (regular $49). No expiry announced. Use the discussion to agree scope, deliverables, timeline and a fixed quote. Never imply a free project or discounted package price.
 
-## Consultation
-
-| Item | Price | Notes |
+| Package | Project range | Fit |
 |---|---|---|
-| Consultation, 45 minute video call | **$49** | Written plan and fixed quote within 2 business days. Credited to the first invoice if they book within 30 days |
+| Base | $4,500–$5,250 | Focused essentials |
+| Growth | $5,750–$6,500 | Best fit for most |
+| Studio | $6,750–$7,500 | Recommended when additional integrations or complexity warrant it |
 
-## Packages
+## UI/UX development and software engineering
+- Base: targeted website design or focused workflow improvement, mobile-first layout and clear inquiry/booking path.
+- Growth: expanded website or custom tool, designed around the client's process, agreed integration, usability testing and handover.
+- Studio: complex web application or integrated booking, payments or operations; explicit scope and feasibility review before quoting.
+- Marketing content and lead follow-up can be scoped to the same tiers where appropriate; no automatic posting, ongoing management or ads included unless agreed. Photography is a separate commissioned option: brief, shoot, edited image delivery with a written scope and quote at the applicable tier.
 
-| Service | Starter | Growth | Premium |
+## Product videography: film, edit and deliver
+
+I plan the story, film the client's product or service, edit the footage, and deliver the finished video ready for the agreed website, social or presentation use. Pricing is based on the finished runtime and production scope, not raw footage length.
+
+| Tier | Finished runtime | Project range | Fit |
 |---|---|---|---|
-| 1. Websites and front end | $2,000 | $5,000 | $10,000 |
-| 2. Marketing and content (3 months) | $2,000 | $5,000 | $10,000 |
-| 3. Custom programs that save time | $2,000 | $5,000 | $10,000 |
-| 4. Lead capture and follow up | $2,000 | $5,000 | $10,000 |
+| Base · Short form | 30–90 seconds | $4,500–$5,250 | Lowest cost |
+| Growth · Medium form | 2–10 minutes | $5,750–$6,500 | Best fit for most |
+| Studio · Long form | 30 minutes or longer | $6,750–$7,500 | Recommended for longer productions |
 
-### 1. Websites and front end
+- **Base · Short form:** One focused product or service promo; one location, one planned shoot of up to four hours, one master video, basic color, sound and text, one revision round.
+- **Growth · Medium form:** Product walkthrough, demonstration or brand story; one shoot day, planned B-roll, interview or narration if needed, color and sound finishing, captions, one short teaser and two revision rounds.
+- **Studio · Long form:** A scoped documentary-style product story, training video or extended demonstration; up to one shoot day and agreed additional client footage, chapter structure, color and sound finish, captions, two short teasers and two revision rounds. Price applies to an agreed 30-minute target; longer runtimes or complex shoots require a written extension.
 
-- **Starter, $2,000, about 2 weeks:** up to 5 pages, mobile first custom design, contact or booking form, basic SEO, hosting and domain setup, one revision round per page.
-- **Growth, $5,000, about 4 weeks:** up to 12 pages, online booking or quote requests, an editor for text and photos, full on page SEO and Google Business setup, speed and accessibility tuning, 30 days of support.
-- **Premium, $10,000, about 6 to 8 weeks:** online store or web app front end, Stripe or Shopify payments, integrations with their tools, customer accounts, analytics and conversion tracking, 90 days of support.
+For runtimes of 91 seconds to under 2 minutes or over 10 to under 30 minutes, give a custom quote within the overall range based on the actual brief. Longer productions start in Studio; no unlimited runtime or shoot days are promised. A single agreed export (MP4, 1080p or 4K when supported) is included; additional aspect ratios, raw footage, extra cameras/crew, travel, locations, talent, music licensing, animation or complex graphics are itemized before approval. Clients supply product/access and approve script, usage rights, and cut. Deliver via private download. Optional extra work at $125/hour in capped, approved blocks; no automatic extensions or unexpected charges.
 
-### 2. Marketing and content (each package covers 3 months)
+## Payment and scope
 
-- **Starter, $2,000:** strategy and brand voice guide, 12 posts a month with captions, monthly calendar, two platforms, approval before posting.
-- **Growth, $5,000:** adds 4 short videos a month, a monthly newsletter, a third platform, monthly report and strategy call.
-- **Premium, $10,000:** adds 8 short videos a month, a monthly campaign with its own landing page, paid ads setup and management (ad spend separate), bi weekly calls.
-
-### 3. Custom programs that save time
-
-- **Starter, $2,000, about 2 weeks:** workflow audit, up to 3 automations, team guide, 30 days of fixes.
-- **Growth, $5,000, about 4 weeks:** up to 8 connected automations, one AI employee for one role, a simple dashboard, team training, 60 days of support.
-- **Premium, $10,000, about 6 to 10 weeks:** a custom internal tool or web app with logins, connected to their tools and data, up to 3 AI employees, 90 days of support and changes.
-
-### 4. Lead capture and follow up
-
-- **Starter, $2,000, about 2 weeks:** website lead forms, one CRM or sheet, instant email auto reply, new lead alerts, 30 days of support.
-- **Growth, $5,000, about 3 to 4 weeks:** leads from site, DMs and missed calls, text and email sequences, online booking with reminders, review requests, monthly report.
-- **Premium, $10,000, setup plus 3 months managed:** full sales pipeline, win back campaigns, an AI assistant for common questions, 3 months of management, weekly reporting.
-
-## Terms that apply to all of it
-
-- Packages up to $2,000: 50 percent to start, 50 percent on delivery.
-- Packages over $2,000: 40 percent to start, 30 percent at the midpoint review, 30 percent on delivery.
-- Extra revision rounds and out of scope work: $85 an hour, agreed in advance.
-- Two or more packages together: about 10 percent off the sum.
-- Rush (under half the typical time): plus 25 percent.
-
-Video editing only: the existing packages in `store/products.json` (Shorts Starter, Creator Growth) still apply.
-
-## Pricing notes for you
-
-The packages are set so a quote can land anywhere from $2,000 to $10,000. If a business needs less than Starter, quote a single piece from Starter for no less than $1,500 rather than dropping the package price. Do not discount the consultation; it filters out people who are not serious.
+Milestone proposal: 40% at kickoff, 30% after mid-project review and 30% at delivery; schedule and rights are agreed in the individual quote. Extensions or additional work require a written change order, optionally $125/hour in a capped block (e.g. 10 hours, max $1,250; no renewal without written approval). Third-party costs excluded unless specifically listed. Scope and timeline confirmed before either party commits. No fabricated performance claims, unverified projects or client endorsements.

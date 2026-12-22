@@ -1,0 +1,40 @@
+{
+  "brand": "BOUKE Studio",
+  "services": [
+    "UI/UX Development",
+    "Software Engineering",
+    "Photography",
+    "Videography"
+  ],
+  "tiers": [
+    {
+      "name": "Base · Short form",
+      "duration": "30–90 seconds",
+      "price": "$4,500–$5,250",
+      "label": "Lowest cost",
+      "scope": "One focused product or service promo; one location, one planned shoot of up to four hours, one master video, basic color, sound and text, one revision round."
+    },
+    {
+      "name": "Growth · Medium form",
+      "duration": "2–10 minutes",
+      "price": "$5,750–$6,500",
+      "label": "Best fit for most",
+      "scope": "Product walkthrough, demonstration or brand story; one shoot day, planned B-roll, interview or narration if needed, color and sound finishing, captions, one short teaser and two revision rounds."
+    },
+    {
+      "name": "Studio · Long form",
+      "duration": "30 minutes or longer",
+      "price": "$6,750–$7,500",
+      "label": "Recommended for longer productions",
+      "scope": "A scoped documentary-style product story, training video or extended demonstration; up to one shoot day and agreed additional client footage, chapter structure, color and sound finish, captions, two short teasers and two revision rounds. Price applies to an agreed 30-minute target; longer runtimes or complex shoots require a written extension."
+    }
+  ],
+  "contact": "boukeorg@gmail.com",
+  "scope": "Intermediate runtimes (91 seconds to under 2 minutes; over 10 to under 30 minutes) are quoted within the project range based on scope. Long-form pricing assumes an agreed target; additional runtime, shoot days, travel, crew, licensing and complex animation are separately approved.",
+  "delivery": "Every video package includes creative planning, filming, editing, color and sound finishing, and delivery of the agreed finished master. Extra work: $125/hour in a capped, approved block or a fixed-price extension. Raw footage and additional exports are separately scoped.",
+  "tech": [
+    "Base: focused website or workflow improvement, commissioned product photography or a small defined production.",
+    "Growth: expanded web design or software, cross-platform content, or an expanded image/video shoot.",
+    "Studio: a scoped web application or integrated booking, payments, or operations; recommended when complexity justifies it."
+  ]
+}
