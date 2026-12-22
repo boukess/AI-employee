@@ -1,0 +1,16 @@
+
+/* FRBOUKE liquid glass navigation. Scoped to avoid styling the existing header or player. */
+.fr-flow{box-sizing:border-box;position:relative;isolation:isolate;width:min(640px,calc(100% - 24px));aspect-ratio:4/1;margin:4px auto 8px;overflow:visible;--bead-x:15.909%;--bead-y:30%;--bead-color:#a88cff;--bead-scale:1;--bead-wide:1;--flow-stroke:rgba(255,255,255,.42);font-family:"DM Sans",system-ui,sans-serif;color:#fff}
+.fr-flow::before{content:"";position:absolute;left:4.09%;right:4.09%;top:35.45%;bottom:8.18%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035)),rgba(28,30,43,.84);border:1px solid var(--flow-stroke);box-shadow:0 8px 22px #0008,inset 0 1px 2px #fff3;backdrop-filter:blur(14px);pointer-events:none}
+.fr-flow::after{content:"";position:absolute;left:var(--bead-x);top:var(--bead-y);width:10.45%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(var(--bead-wide),var(--bead-scale));background:radial-gradient(ellipse at 36% 24%,#ffffff9a,transparent 30%),color-mix(in srgb,var(--bead-color) 42%,#181922);border:1px solid #fff8;box-shadow:0 0 22px color-mix(in srgb,var(--bead-color) 55%,transparent),inset 0 0 12px #fff2;pointer-events:none}
+.fr-flow.fr-flow-gl::before,.fr-flow.fr-flow-gl::after{display:none}
+.fr-flow-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;z-index:0}
+.fr-flow nav{position:absolute;inset:0;display:block;min-height:0;z-index:1;pointer-events:none}
+.fr-flow .fr-flow-link{position:absolute;top:8%;bottom:3%;left:var(--tab-x);transform:translateX(-50%);width:17.045%;display:block;pointer-events:auto;text-decoration:none;color:#fff;border-radius:20px;outline-offset:-2px;-webkit-tap-highlight-color:transparent;min-height:44px}
+.fr-flow .fr-flow-link:focus-visible{outline:2px solid #fff;box-shadow:0 0 0 2px #161723}
+.fr-flow-icon{position:absolute;top:63.64%;left:50%;width:32%;max-width:34px;aspect-ratio:1;transform:translate(-50%,calc(-50% - var(--lift,0px))) scale(var(--growth,1));color:#fff;opacity:var(--icon-opacity,.62);pointer-events:none}
+.fr-flow-icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fr-flow-label{position:absolute;top:72%;left:0;right:0;text-align:center;font-size:clamp(10px,1.55vw,14px);font-weight:600;line-height:1;white-space:nowrap;color:#e9e9f3;opacity:var(--label-opacity,.75);pointer-events:none}
+.fr-flow-link[aria-current=page] .fr-flow-label{color:#fff}
+@media(max-width:375px){.fr-flow{width:calc(100% - 12px)}.fr-flow-label{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.fr-flow *{scroll-behavior:auto}}
