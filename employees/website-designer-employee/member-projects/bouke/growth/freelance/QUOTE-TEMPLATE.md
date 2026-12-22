@@ -3,9 +3,14 @@
 **Prepared by:** Michael Bloodworth, BOUKE Studio · boukeorg@gmail.com
 **Client:** {name/company} · **Date:** {date} · **Quote validity:** {date}
 
+Follow CLIENT-PROCESS.md. Lead with the client's problem and success criteria rather than generic offers.
+
 ## Discovery
 - What outcome would help the business? What existing tools, website, product or service should the work improve?
 - For video: product, audience, message, platforms, final duration (30–90 sec; 2–10 min; 30+ min; custom in between), shoot location/days, talent/crew, scripts, B-roll, client-provided assets, format and accessibility, delivery date, usage rights and budget. Confirm product access, permissions and rights before shooting.
+
+## Client-specific recommendation
+State the problem as they describe it, the desired result, and one practical solution. Confirm final approver, exact quantity/runtime, complexity ceiling and revision count in writing. Explain the recommended option before price; offer a live review only after expressed interest and Michael's approval.
 
 ## Three options
 | Option | Range | Proposed project scope | Fixed quote |
