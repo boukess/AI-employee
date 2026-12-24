@@ -47,7 +47,7 @@ Say "Edit my video" for a clip in `inbox`. That sentence means this path, not a 
 | A drawing, logo, or mascot that should feel alive | rossark-motion-skill | Instructions are usable anywhere. The Swift offline renderer is macOS only. |
 | Judge a mix, or make sound effects in code | earshot | Needs install. `measure`, `sfx`, and `kit` need no model download. |
 | A soundtrack from real licensed recordings | real-sound, which ships inside earshot | Needs install with earshot. Do not commit the audio into this kit. |
-| Clearer, tighter talking-head cuts on any edit | `motus-clarity` skill (Motus method) | Ready. Rules only; the Motus engine runs on macOS from the member's own copy. |
+| Clearer, tighter talking-head cuts on any edit | `motus-clarity` skill (Motus method) | Ready as rules. Motus 0.5.1 is an optional separate engine; macOS and Windows 10/11 supported upstream, matte macOS-only. Not installed or tested here. |
 | A scriptable editor for cuts Resolve cannot drive | Concat, separate process | Needs install. Windows x86_64 builds exist. Do not vendor the AGPL source. |
 
 Pick one primary tool. video-director and earshot are checks you add on top. Do not start take-one, huashu-motion, and explainroo for the same film.
@@ -143,6 +143,10 @@ License: AGPL-3.0-or-later. Upstream also offers a commercial license for closed
 On Windows, install the x86_64 release from Concat's GitHub releases. A source build needs Rust 1.93 or newer, FFmpeg 7 development libraries, cmake, and a C++ compiler, then `cargo run -p concat` from `integrations/Concat/src`. The Cargo workspace is `src/`, not the repository root.
 
 `concat --mcp` is the agent entry once the binary is installed. Optional caption, voice, and cutout models download inside the app. No key goes in this kit. The developer skill `.claude/skills/run-concat/SKILL.md` is for people changing Concat. Do not follow it for a member edit.
+
+## Motus 0.5.1 (optional talking-head engine)
+
+Read `.agents/skills/motus-clarity/references/motus-0.5.1.md` for the reviewed upstream commit, seven style packs, local review and audio safeguards. The default desktop pack stays unchanged. Do not treat Motus as a general gameplay editor. No external asset downloads, music, new install or public server are implied by studying this repo.
 
 ## Holds
 

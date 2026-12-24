@@ -25,6 +25,8 @@ This is an additive editorial skill, not a replacement for the existing editor, 
 | An intentionally stylized digital/retro explainer | [Digital retro](references/motion-and-automation.md#digital-retro-explainer) |
 | A title, callout, animated demonstration or transition within an edit | [Motion graphics](references/motion-and-automation.md#motion-graphics) |
 
+For a vertical spoken explainer, consult the updated [Motus 0.5.1 reference](../motus-clarity/references/motus-0.5.1.md) for seven distinct style grammars and scene-level review. Its word-anchored animation ideas can inform graphics in a montage, but do not use its talking-head conform or silence trimming for gameplay.
+
 For content ideation, preproduction, recording/OBS, title/thumbnail and analytics, read [creator-workflow.md](references/creator-workflow.md). For structured production and revision, read [motion-and-automation.md](references/motion-and-automation.md#modular-editing-workflow).
 
 ## Actual edit workflow

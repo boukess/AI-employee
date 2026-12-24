@@ -1,5 +1,10 @@
 # Video Editor Employee: release history
 
+## 1.2.1, 2026-12-24
+
+- Study Motus 0.5.1 at the recorded upstream commit; document seven beta styles, audio-verified cuts, word anchors, local scene selection and platform limits.
+- Motus remains an optional separate talking-head engine. No installation, copied source, media, soundtrack or renderer test. Gaming montage remains a distinct recipe.
+
 ## 1.2.0, 2026-12-24
 
 - Add `creator-editing-craft`, an optional style-aware editorial and content workflow trained from nine public tutorial transcripts selected by the member.

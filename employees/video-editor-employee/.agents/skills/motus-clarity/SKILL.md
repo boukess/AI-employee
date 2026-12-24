@@ -1,11 +1,11 @@
 ---
 name: motus-clarity
-description: Make a talking-head short clear and concise with the Motus method. Understand the take, cut every dead pause and retake, split it into scenes by what each sentence does, and put on screen only what the speaker says or a captured source shows. Use on every "Edit my video" plan, and run the Motus engine itself only where it works.
+description: Make a talking-head short clear and concise with the Motus method. Understand the take, cut every dead pause and retake, split it into scenes by what each sentence does, and put on screen only what the speaker says or a captured source shows. Use for clarity-led talking-head editing only, and consult the current Motus reference before using its engine.
 ---
 
 # Motus clarity method
 
-Motus is an MIT licensed talking-head editor (version 0.1.0, Motus contributors). This skill keeps its editing judgement, so any edit in this kit can use it. It does not copy the Motus engine into this kit. The engine is tested on macOS only and needs Node 22 or newer, so on IBP_Desktop (Windows, free Resolve) keep the desktop pack as the renderer and apply the rules below to its plan.
+Motus is an MIT licensed vertical talking-head editor (upstream 0.5.1, Motus contributors). Read [the current engine and style reference](references/motus-0.5.1.md). Keep the existing free Resolve/FFmpeg/Remotion desktop path as the default. Motus is an optional separate local engine; upstream now reports macOS and Windows 10/11 support, with the person matte and face tracking macOS-only. The member's machine has not been checked for Motus. Do not apply these pause rules to gaming, long-form narrative or emotional footage.
 
 ## 1. Understand before you cut
 
@@ -29,6 +29,8 @@ Tell the member in three to five lines what the video is about and what you noti
 - Tighten pauses: normal gaps of 50 to 80 ms, sentence gaps of about 0.14 s, no kept pause above about 0.18 s, and nothing of 0.30 s or more survives.
 - A picture locked cut keeps every frame. Only add the look.
 
+Recheck the audio, not just ASR word gaps. Inspect waveform troughs around joins and re-transcribe suspiciously stretched words or repeated takes; do not cut consonants or deliberate breaths and laughter. Listen to the conformed joins before picture lock.
+
 After the cuts, renumber the words on the output timeline. Every later choice refers to the output words, not the source.
 
 ## 3. Plan scene by scene
@@ -36,7 +38,7 @@ After the cuts, renumber the words on the output timeline. Every later choice re
 - Scenes tile the whole transcript with no gap and no overlap. A scene starts a couple of frames before its first word.
 - Label each sentence by what it does, then choose what the screen shows from that label: a number gets a big figure, a list builds item by item, a claim gets its evidence, a rehook cuts back to the full height speaker.
 - Offer 2 to 4 options per scene that are different ideas (evidence, a number, a list, the presenter alone), never two shades of one idea. Recommend one.
-- Keep something changing about every 2 s while a graphic is up, and cut back to the full speaker roughly every ten seconds so the face carries the trust.
+- Use the chosen style's measured cadence, not a universal interval. Return to the face when clarity or trust benefits; use animation to explain the sentence rather than decorate it.
 - Keep the same element on screen across scenes when the next sentence is still about the same thing; change only the highlight or number.
 - Captions: fix recogniser errors, write numbers as numerals, emphasise the one key word, and hide captions while a graphic already says the same words.
 - The hook title paraphrases the spoken hook: about two thirds of its content words come from the first 40 spoken words.
@@ -55,7 +57,7 @@ Check the file: 1080x1920, expected duration, audio present, then look at a few 
 
 ## Running the Motus engine
 
-Only on a Mac with Node 22 or newer, from the member's own Motus folder (not this kit): `node engine/bin/motus.mjs doctor`, then `init`, `ingest`, `conform`, `validate`, `studio`, `render` in that order, as its `skills/edit/SKILL.md` describes. Its styles are Editorial Proof, Night Class and Ember Brief; ask the member which one, never choose silently. Its output stays in the project folder and the source video is read only.
+Use the optional separate Motus checkout only after `doctor` succeeds for the selected computer, and the member's brief calls for a vertical talking-head edit. Follow the pinned [engine and style reference](references/motus-0.5.1.md). Ask for the style if not identified; do not assume a montage is a talking-head clip. Source media is read only. Disable bundled audio and use only authorized, existing audio or approved Sound plugin output. Do not fetch tutorial music or launch-video audio.
 
 ## Hold
 

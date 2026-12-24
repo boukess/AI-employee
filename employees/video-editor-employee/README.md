@@ -4,6 +4,8 @@ Short-form edits for BOUKE. Talking-head clips go through the desktop pack on IB
 
 For the member's nine-tutorial creator/editing curriculum, see [.agents/skills/creator-editing-craft/SKILL.md](.agents/skills/creator-editing-craft/SKILL.md). The skill selects an editorial mode without changing the desktop pack. A real footage test is still needed to validate the recipes.
 
+For the updated optional Motus 0.5.1 talking-head workflow and seven styles, see [.agents/skills/motus-clarity/references/motus-0.5.1.md](.agents/skills/motus-clarity/references/motus-0.5.1.md). Upstream Windows support is documented; member-machine testing is pending.
+
 Authoritative map: `AGENTS.md`, then `INTEGRATIONS.md`.
 
 ## Grok Bot (BOUKE fleet)
