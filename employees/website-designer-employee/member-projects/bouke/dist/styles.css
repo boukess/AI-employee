@@ -296,7 +296,7 @@ main h1 {
 .form label { display: grid; gap: 0.4rem; font-weight: 600; }
 .form label span { font-size: 0.95rem; }
 .optional { font-weight: 500; color: var(--muted); }
-.form input, .form textarea {
+.form input, .form textarea, .form select {
   font: inherit;
   font-weight: 400;
   border: 1px solid var(--line);
@@ -570,7 +570,7 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.22);
 }
 .card:hover, .lane:hover { border-color: rgba(196, 181, 253, 0.35); }
-.form input, .form textarea, .shop-option select { background: rgba(255, 255, 255, 0.05); }
+.form input, .form textarea, .form select, .shop-option select { background: rgba(255, 255, 255, 0.05); }
 .form input::placeholder, .form textarea::placeholder { color: #8a8a96; }
 .form input:focus, .form textarea:focus, .shop-option select:focus {
   outline: 2px solid var(--accent);
@@ -652,7 +652,7 @@ body {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.08));
   border-color: rgba(255, 255, 255, 0.20);
 }
-.form input, .form textarea, .shop-option select { background: rgba(255, 255, 255, 0.08); }
+.form input, .form textarea, .form select, .shop-option select { background: rgba(255, 255, 255, 0.08); }
 .site-footer {
   background: linear-gradient(180deg, rgba(167, 139, 250, 0.12), transparent 140px), #1c1c23;
 }
@@ -754,3 +754,17 @@ body {
   from { transform: translateX(-120%); }
   to { transform: translateX(120%); }
 }
+
+/* Hire page: service cards with starting rates */
+.svc-grid { grid-template-columns: 1fr; }
+@media (min-width: 760px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+.svc .lane-index { display: block; margin-bottom: 0.5rem; }
+.rates { list-style: none; margin: 0 0 1rem; padding: 0; border-top: 1px solid var(--line); }
+.rates li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.rates li span { color: var(--muted); }
+.rates li strong { white-space: nowrap; color: var(--ink); }
+.svc-note { margin-top: 1.25rem; }
+.svc-pick { border: 1px solid var(--line); border-radius: 12px; padding: 0.9rem 1rem; display: grid; gap: 0.5rem; }
+.svc-pick legend { padding: 0 0.4rem; font-weight: 600; }
+.svc-pick label { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; }
+.svc-pick input { width: auto; }
