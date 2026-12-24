@@ -8,6 +8,8 @@ Thin map for the fleet index. Operating detail lives in `AGENTS.md` and `INTEGRA
 | `file.write` | Desktop pack `jobs/` and `exports/`, or a project folder the member names |
 | `video.edit.talking_head` | IBP_Desktop pack, free Resolve mode, FFmpeg, FCPXML, Remotion |
 | `video.render.code` | explainroo, huashu-motion, take-one, argo, reanimate, rossark-motion-skill, as `INTEGRATIONS.md` chooses |
+| `video.edit.craft` | creator-editing-craft: distinct long-form, gaming, montage, narrative, talking-head and motion recipes |
+| `video.plan.creator` | creator-editing-craft: concept, capture, packaging, review and feedback |
 | `video.qa` | video-director scripts, earshot measurements |
 | `video.edit.concat` | Separate AGPL Concat process. Not vendored. |
 | `outbound.send` / `publish` | **Never**, unless the member explicitly asks |

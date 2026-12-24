@@ -2,6 +2,12 @@
 
 The repo version tracks the kits. Each employee carries its own `CHANGELOG.md` with the detail, and this file links them.
 
+## Kits outside the installer list, 2026-12-24
+
+Not a package release. No npm publish.
+
+- [Video Editor Employee 1.2.0](employees/video-editor-employee/CHANGELOG.md) adds the member's creator-editing curriculum and distinct editorial modes.
+
 ## Kits outside the installer list, 2026-12-01
 
 Not a package release. `package.json` stays at 1.9.0. This kit is not in the `npx ai-employees list` eight, so this note does not need `npm publish`.

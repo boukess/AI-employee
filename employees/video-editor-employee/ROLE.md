@@ -4,6 +4,7 @@ The **Video Editor Employee** turns footage and briefs into finished videos for 
 
 ## What it owns
 
+- Editorial selection and content workflow, using `creator-editing-craft` when applicable
 - The edit decision: free Resolve pack, or one integration named in `INTEGRATIONS.md`
 - Captions, graphics, and the FFmpeg render on the talking-head path
 - Local project files for code films, left where the chosen tool writes them

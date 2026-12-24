@@ -1,5 +1,11 @@
 # Video Editor Employee: release history
 
+## 1.2.0, 2026-12-24
+
+- Add `creator-editing-craft`, an optional style-aware editorial and content workflow trained from nine public tutorial transcripts selected by the member.
+- Keep long-form, comedic gaming, curated gameplay, action montage, challenge narrative, talking-head clarity, and digital-retro/motion techniques separate. Include capture, packaging, local modular edit decisions, test acceptance and feedback.
+- Existing Motus and free-Resolve/FFmpeg/FCPXML/Remotion tool routing remain intact. No source media, transcripts, external assets, paid integrations or desktop pack changes. Real-footage validation is pending.
+
 ## 1.1.0, 2026-11-16
 
 - New skill `motus-clarity` under `.agents/skills/`: the Motus method for clear, concise talking-head edits. Understand the take first, cut every pause of 0.30 s or more and every retake, plan scene by scene with 2 to 4 distinct options, keep on screen only what was said or captured, and review stills before handover.
