@@ -6,6 +6,7 @@ The repo version tracks the kits. Each employee carries its own `CHANGELOG.md` w
 
 Not a package release. No npm publish.
 
+- [Video Editor Employee 1.2.2](employees/video-editor-employee/CHANGELOG.md) learns the public Longplay long-form editing method. [Fleet learning guide](docs/FLEET-LEARNING.md) routes additional methods into existing roles.
 - [Video Editor Employee 1.2.1](employees/video-editor-employee/CHANGELOG.md) studies current Motus 0.5.1 style selection and scene review; engine installation is separate.
 - [Video Editor Employee 1.2.0](employees/video-editor-employee/CHANGELOG.md) adds the member's creator-editing curriculum and distinct editorial modes.
 

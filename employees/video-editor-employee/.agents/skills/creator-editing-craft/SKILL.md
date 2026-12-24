@@ -27,6 +27,8 @@ This is an additive editorial skill, not a replacement for the existing editor, 
 
 For a vertical spoken explainer, consult the updated [Motus 0.5.1 reference](../motus-clarity/references/motus-0.5.1.md) for seven distinct style grammars and scene-level review. Its word-anchored animation ideas can inform graphics in a montage, but do not use its talking-head conform or silence trimming for gameplay.
 
+For a horizontal spoken explainer, the [Longplay study](references/longplay-study.md) adds audio-based cut verification and presenter-preserving motion design; its Apple Silicon engine is not tested here and is not a generic gaming editor.
+
 For content ideation, preproduction, recording/OBS, title/thumbnail and analytics, read [creator-workflow.md](references/creator-workflow.md). For structured production and revision, read [motion-and-automation.md](references/motion-and-automation.md#modular-editing-workflow).
 
 ## Actual edit workflow

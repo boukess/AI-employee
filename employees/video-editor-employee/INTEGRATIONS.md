@@ -148,6 +148,10 @@ On Windows, install the x86_64 release from Concat's GitHub releases. A source b
 
 Read `.agents/skills/motus-clarity/references/motus-0.5.1.md` for the reviewed upstream commit, seven style packs, local review and audio safeguards. The default desktop pack stays unchanged. Do not treat Motus as a general gameplay editor. No external asset downloads, music, new install or public server are implied by studying this repo.
 
+## Longplay (reference only)
+
+Read `.agents/skills/creator-editing-craft/references/longplay-study.md` for the public long-form talking-head editing method. Upstream uses Apple Silicon and MLX; Windows is not supported yet. The notes inform the existing FFmpeg/Remotion workflow, not a new automatic install or default engine.
+
 ## Holds
 
 Draft, render, and leave the file. Do not publish, post, send, or spend unless the member names that action. Do not create a paid account during setup.

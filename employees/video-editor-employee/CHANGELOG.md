@@ -1,5 +1,10 @@
 # Video Editor Employee: release history
 
+## 1.2.2, 2026-12-24
+
+- Study the public Longplay horizontal presenter editing method, phrase-level cut verification and presenter-preserving visual design. Keep the Apple Silicon engine separate and uninstalled.
+- Connect the existing creator editing method to the wider fleet learning guide. Gaming montage stays separate.
+
 ## 1.2.1, 2026-12-24
 
 - Study Motus 0.5.1 at the recorded upstream commit; document seven beta styles, audio-verified cuts, word anchors, local scene selection and platform limits.

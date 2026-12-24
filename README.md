@@ -137,6 +137,10 @@ Then say "hire the GTM Engineer into D:\AgentOps\gtm-engineer", or run `/ai-empl
 
 [The long version](docs/WHAT-SETS-THEM-APART.md).
 
+## Fleet workflow learning
+
+[Role routing and evidence-based workflow guide](docs/FLEET-LEARNING.md) maps additional research, content, sales, creative, and verification methods into the existing kits without installing another fleet.
+
 ## Useful work, visible progress
 
 The existing routines now record verified deliverables separately from successful runs and business results. They keep preparing authorized work when another step is blocked, review bounded experiments, and report delivery stalls. Configured handoffs connect roles without writing into another employee's folder. Interrupted work uses atomic claims and the remaining scheduled budget.

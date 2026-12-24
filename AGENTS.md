@@ -24,6 +24,10 @@ A kit is large on purpose: a shipped kit is roughly 1.1 MB of instructions, with
 | `docs/` | Reader documentation: install, prerequisites, harnesses, cost, FAQ |
 | `.github/scripts/` | `no-dashes.mjs` and `selftests.mjs`, both wired to CI |
 
+## Fleet learning reference
+
+For member-requested cross-role learning or integrations, read [docs/FLEET-LEARNING.md](docs/FLEET-LEARNING.md). Extend existing owners without weakening the kit contract, copying private course materials, installing unknown tools, or changing scheduled routines without the required checks and versioning.
+
 ## Checks you must run before opening a pull request
 
 ```bash
